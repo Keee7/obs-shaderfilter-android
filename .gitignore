@@ -1,0 +1,6 @@
+build/
+src/
+dist/
+*.obsplugin
+.DS_Store
+Thumbs.db

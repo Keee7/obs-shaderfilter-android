@@ -1,0 +1,3725 @@
+diff --git a/data/examples/BulgePinch.shader b/data/examples/BulgePinch.shader
+index 4671f03..d551365 100644
+--- a/data/examples/BulgePinch.shader
++++ b/data/examples/BulgePinch.shader
+@@ -49,14 +49,14 @@ float4 mainImage(VertData v_in) : TARGET
+     float dist = distance(v_out.uv, center);
+     if (dist < radius)
+     {
+-        float anim_mag = (animate ? magnitude * sin(radians(elapsed_time * 20)) : magnitude);
++        float anim_mag = (animate ? magnitude * sin(radians(elapsed_time * 20.0)) : magnitude);
+         float percent = dist/radius;
+-        if(anim_mag > 0)
++        if(anim_mag > 0.0)
+             v_out.uv = (v_out.uv - center) * lerp(1.0, smoothstep(0.0, radius/dist, percent), anim_mag * 0.75);
+         else
+             v_out.uv = (v_out.uv-center) * lerp(1.0, pow(percent, 1.0 + anim_mag * 0.75) * radius/dist, 1.0 - percent);
+ 
+-        v_out.uv += (2 * center);
++        v_out.uv += (2.0 * center);
+         v_out.uv.x *= ar;
+ 
+         return image.Sample(textureSampler, v_out.uv);
+diff --git a/data/examples/RGSSAA.shader b/data/examples/RGSSAA.shader
+index 5fab37f..4ed78c0 100644
+--- a/data/examples/RGSSAA.shader
++++ b/data/examples/RGSSAA.shader
+@@ -50,32 +50,32 @@ float4 mainImage(VertData v_in) : TARGET
+     float3 C4 =
+         image.Sample(textureSampler, SceneUV + float2(sn, cs) * TexelScale).rgb;
+     float3 C5 =
+-        image.Sample(textureSampler, SceneUV + float2(cs * SQRT2, 0) * TexelScale).rgb;
++        image.Sample(textureSampler, SceneUV + float2(cs * SQRT2, 0.0) * TexelScale).rgb;
+     float3 C6 =
+-        image.Sample(textureSampler, SceneUV + float2(0, sn *SQRT2) * TexelScale).rgb;
++        image.Sample(textureSampler, SceneUV + float2(0.0, sn *SQRT2) * TexelScale).rgb;
+     float3 C7 =
+-        image.Sample(textureSampler, SceneUV + float2(-cs * SQRT2, 0) * TexelScale).rgb;
++        image.Sample(textureSampler, SceneUV + float2(-cs * SQRT2, 0.0) * TexelScale).rgb;
+     float3 C8 =
+-        image.Sample(textureSampler, SceneUV + float2(0, -sn *SQRT2) * TexelScale).rgb;
++        image.Sample(textureSampler, SceneUV + float2(0.0, -sn *SQRT2) * TexelScale).rgb;
+ 
+     // Luminance edge detection
+     float A0 = Luminance(SceneColor);
+     float CL1 = Luminance(C1);
+-    float L1 = ((max(CL1, A0)) / (min(CL1, A0) + 0.001) - 1);
++    float L1 = ((max(CL1, A0)) / (min(CL1, A0) + 0.001) - 1.0);
+     float CL2 = Luminance(C2);
+-    float L2 = ((max(CL2, A0)) / (min(CL2, A0) + 0.001) - 1);
++    float L2 = ((max(CL2, A0)) / (min(CL2, A0) + 0.001) - 1.0);
+     float CL3 = Luminance(C3);
+-    float L3 = ((max(CL3, A0)) / (min(CL3, A0) + 0.001) - 1);
++    float L3 = ((max(CL3, A0)) / (min(CL3, A0) + 0.001) - 1.0);
+     float CL4 = Luminance(C4);
+-    float L4 = ((max(CL4, A0)) / (min(CL4, A0) + 0.001) - 1);
++    float L4 = ((max(CL4, A0)) / (min(CL4, A0) + 0.001) - 1.0);
+     float CL5 = Luminance(C5);
+-    float L5 = ((max(CL5, A0)) / (min(CL5, A0) + 0.001) - 1);
++    float L5 = ((max(CL5, A0)) / (min(CL5, A0) + 0.001) - 1.0);
+     float CL6 = Luminance(C6);
+-    float L6 = ((max(CL6, A0)) / (min(CL6, A0) + 0.001) - 1);
++    float L6 = ((max(CL6, A0)) / (min(CL6, A0) + 0.001) - 1.0);
+     float CL7 = Luminance(C7);
+-    float L7 = ((max(CL7, A0)) / (min(CL7, A0) + 0.001) - 1);
++    float L7 = ((max(CL7, A0)) / (min(CL7, A0) + 0.001) - 1.0);
+     float CL8 = Luminance(C8);
+-    float L8 = ((max(CL8, A0)) / (min(CL8, A0) + 0.001) - 1);
++    float L8 = ((max(CL8, A0)) / (min(CL8, A0) + 0.001) - 1.0);
+     float NeighborDifference = max(max(max(L1, L2), max(L3, L4)), max(max(L5, L6), max(L7, L8)));
+ 
+     // Calculate distance-based weights
+@@ -83,10 +83,10 @@ float4 mainImage(VertData v_in) : TARGET
+     float2 Dist2 = float2(-cs, -sn);
+     float2 Dist3 = float2(-sn, cs);
+     float2 Dist4 = float2(sn, cs);
+-    float2 Dist5 = float2(cs * SQRT2, 0);
+-    float2 Dist6 = float2(0, sn * SQRT2);
+-    float2 Dist7 = float2(-cs * SQRT2, 0);
+-    float2 Dist8 = float2(0, -sn * SQRT2);
++    float2 Dist5 = float2(cs * SQRT2, 0.0);
++    float2 Dist6 = float2(0.0, sn * SQRT2);
++    float2 Dist7 = float2(-cs * SQRT2, 0.0);
++    float2 Dist8 = float2(0.0, -sn * SQRT2);
+     float SW1 = exp(-dot(Dist1, Dist1) / (2.0 * SpatialSigma * SpatialSigma));
+     float SW2 = exp(-dot(Dist2, Dist2) / (2.0 * SpatialSigma * SpatialSigma));
+     float SW3 = exp(-dot(Dist3, Dist3) / (2.0 * SpatialSigma * SpatialSigma));
+diff --git a/data/examples/Swirl.shader b/data/examples/Swirl.shader
+index 17bff5b..700e9d8 100644
+--- a/data/examples/Swirl.shader
++++ b/data/examples/Swirl.shader
+@@ -54,13 +54,13 @@ float4 mainImage(VertData v_in) : TARGET
+     if (dist < radius)
+     {
+         float percent = (radius-dist)/(radius);
+-        percent = inverse == false ? percent : 1 - percent;
++        percent = inverse == false ? percent : 1.0 - percent;
+ 
+         float theta = percent * percent * radians(angle * (animate == true ? sin(elapsed_time) : 1.0));
+         float s =  sin(theta);
+         float c =  cos(theta);
+         v_out.uv = float2(dot(v_out.uv-center, float2(c,-s)), dot(v_out.uv-center, float2(s,c)));
+-        v_out.uv += (2 * center);
++        v_out.uv += (2.0 * center);
+         
+         v_out.uv.x *= ar;
+ 
+diff --git a/data/examples/VHS.shader b/data/examples/VHS.shader
+index c10f164..9805f54 100644
+--- a/data/examples/VHS.shader
++++ b/data/examples/VHS.shader
+@@ -112,7 +112,7 @@ float4 mainImage(VertData v_in) : TARGET
+         float luma = dot4(color, float4(0.30, 0.59, 0.11, 1.0));
+         if (Replace_Image_Color)
+             color = float4(luma,luma,luma,luma);
+-        rgba = lerp(original_color, rgba * color, clamp(Alpha_Percentage * .01, 0, 1.0));
++        rgba = lerp(original_color, rgba * color, clamp(Alpha_Percentage * .01, 0.0, 1.0));
+ 		
+     }
+     if (Apply_To_Specific_Color)
+@@ -120,7 +120,7 @@ float4 mainImage(VertData v_in) : TARGET
+         color = image.Sample(textureSampler, v_in.uv);
+         original_color = color;
+         color = (distance(color.rgb, Color_To_Replace.rgb) <= 0.075) ? rgba : color;
+-        rgba = lerp(original_color, color, clamp(Alpha_Percentage * .01, 0, 1.0));
++        rgba = lerp(original_color, color, clamp(Alpha_Percentage * .01, 0.0, 1.0));
+     }
+ 
+     return rgba;
+diff --git a/data/examples/ZigZag.shader b/data/examples/ZigZag.shader
+index cc5dd59..bbea5bd 100644
+--- a/data/examples/ZigZag.shader
++++ b/data/examples/ZigZag.shader
+@@ -92,13 +92,13 @@ float4 mainImage(VertData v_in) : TARGET
+         (
+             animate == 2 ? 
+             elapsed_time : 
+-            0
++            0.0
+         )));
+ 
+         float s =  sin(theta);
+         float c = cos(theta);
+         v_out.uv = float2(dot(v_out.uv-center, float2(c,-s)), dot(v_out.uv-center, float2(s,c)));
+-        v_out.uv += (2 * center);
++        v_out.uv += (2.0 * center);
+         
+         v_out.uv.x *= ar;
+ 
+diff --git a/data/examples/alpha_border.shader b/data/examples/alpha_border.shader
+index 1e21a74..6a89197 100644
+--- a/data/examples/alpha_border.shader
++++ b/data/examples/alpha_border.shader
+@@ -24,7 +24,7 @@ float4 mainImage(VertData v_in) : TARGET
+     [loop] for(int x = -border_thickness;x<border_thickness;x++){
+             [loop] for(int y = -border_thickness;y<border_thickness;y++){
+                 if(abs(x*x)+abs(y*y) < border_thickness*border_thickness){
+-                    float4 t = image.Sample(textureSampler, v_in.uv + float2(x*uv_pixel_interval.x,y*uv_pixel_interval.y));
++                    float4 t = image.Sample(textureSampler, v_in.uv + float2(float(x)*uv_pixel_interval.x,float(y)*uv_pixel_interval.y));
+                     if(t.a > alpha_cut_off)
+                         return border_color;
+                 }
+diff --git a/data/examples/animated_path.effect b/data/examples/animated_path.effect
+index 00bd0ff..4a62142 100644
+--- a/data/examples/animated_path.effect
++++ b/data/examples/animated_path.effect
+@@ -40,7 +40,7 @@ VertData mainTransform(VertData v_in)
+ 	VertData vert_out;
+ 	float3 pos = v_in.pos.xyz;
+ 	float3 current_pos;
+-	float speed = speed_percent * 0.01;
++	float speed = float(speed_percent) * 0.01;
+ 	//vert_out.pos = mul(float4(v_in.pos.xyz, 1.0), ViewProj);
+ 	float t = 1.0 + sin(elapsed_time * speed) ;
+ 	// combine luma texture and user defined shine color
+@@ -53,8 +53,8 @@ VertData mainTransform(VertData v_in)
+ 	float time = lerp(0.0f, 1.0f , t - 1.0);
+ 
+ 	// set current position in time
+-	current_pos.x = 0;
+-	current_pos.y = 0;
++	current_pos.x = 0.0;
++	current_pos.y = 0.0;
+ 
+ 
+ 	float2 offset = uv_offset;
+@@ -69,7 +69,7 @@ VertData mainTransform(VertData v_in)
+ 		offset.y = uv_offset.y + time * luma;
+ 	}
+ 
+-	vert_out.pos = mul(float4(current_pos, 1), ViewProj);
++	vert_out.pos = mul(float4(current_pos, 1.0), ViewProj);
+ 	vert_out.uv  = v_in.uv * uv_scale + offset;
+ 	return vert_out;
+ }
+diff --git a/data/examples/animated_texture.effect b/data/examples/animated_texture.effect
+index e5abfaf..a66be8f 100644
+--- a/data/examples/animated_texture.effect
++++ b/data/examples/animated_texture.effect
+@@ -64,7 +64,7 @@ float2 time(float2 speed_dir)
+ 	}
+ 
+ 	if (reverse)
+-		t = t * -1;
++		t = t * -1.0;
+ 	return t;
+ }
+ 
+@@ -110,8 +110,8 @@ float4 mainImage(VertData v_in) : TARGET
+ 	if (polar_animation) {
+ 	
+ 	    float2 polar = float2(
+-	           atan2(v_in.uv.y, v_in.uv.x) / (polar_angle * PI180th * 4), // angle
+-	           log(dot(v_in.uv, v_in.uv)) * -1 * (polar_height * PI180th * PI) // log-radius
++	           atan2(v_in.uv.y, v_in.uv.x) / (polar_angle * PI180th * 4.0), // angle
++	           log(dot(v_in.uv, v_in.uv)) * -1.0 * (polar_height * PI180th * PI) // log-radius
+ 	        );
+ 
+ 	    // Check how much our texture sampling point changes between
+@@ -122,11 +122,11 @@ float4 mainImage(VertData v_in) : TARGET
+ 	    // discard one full rotation from its value and keep the fraction.
+ 	    ///gradient.xz = frac(gradient.xz + 1.5f) - 0.5f;
+ 
+-	    float2 tintUVs = polar * 4;
++	    float2 tintUVs = polar * 4.0;
+ 	    tintUVs += time(tint_speed_dir);
+ 
+ 	    // Apply texture scale
+-    	polar *= 4; 
++    	polar *= 4.0; 
+     	// Scroll the texture over time.
+     	polar += time(speed_dir);
+     	float4 animation = Animation_Image.Sample(textureSampler, frac(polar));
+diff --git a/data/examples/ascii.shader b/data/examples/ascii.shader
+index 4a49804..7977497 100644
+--- a/data/examples/ascii.shader
++++ b/data/examples/ascii.shader
+@@ -51,7 +51,7 @@ float character(int n, float2 p)
+     return 0.0;
+ }
+ 
+-float2 mod(float2 x, float2 y)
++float2 sf_mod(float2 x, float2 y)
+ {
+     return x - y * floor(x/y);
+ }
+@@ -60,7 +60,7 @@ float4 mainImage( VertData v_in ) : TARGET
+ {
+     float2 iResolution = uv_size;
+     float2 pix = v_in.uv * iResolution;
+-    float4 c = image.Sample(textureSampler, floor(pix/float2(scale*8.0,scale*8.0))*float2(scale*8.0,scale*8.0)/iResolution.xy);
++    float4 c = image.Sample(textureSampler, floor(pix/float2(float(scale)*8.0,float(scale)*8.0))*float2(float(scale)*8.0,float(scale)*8.0)/iResolution.xy);
+ 
+     float gray = 0.3 * c.r + 0.59 * c.g + 0.11 * c.b;
+ 	
+@@ -88,7 +88,7 @@ float4 mainImage( VertData v_in ) : TARGET
+         if (gray > 0.8)  n = 16301615; // B
+     }
+ 
+-    float2 p = mod(pix/float2(scale*4.0,scale*4.0),float2(2.0,2.0)) - float2(1.0,1.0);
++    float2 p = sf_mod(pix/float2(float(scale)*4.0,float(scale)*4.0),float2(2.0,2.0)) - float2(1.0,1.0);
+ 	
+     if (monochrome)
+     {
+diff --git a/data/examples/aspect_ratio.shader b/data/examples/aspect_ratio.shader
+index ffca10d..8ee9375 100644
+--- a/data/examples/aspect_ratio.shader
++++ b/data/examples/aspect_ratio.shader
+@@ -49,7 +49,7 @@ VertData mainTransform(VertData v_in)
+ 
+ 		rect.width = 1.0f;
+ 		rect.height = scaleheight;
+-		rect.x = 0;
++		rect.x = 0.0;
+ 		rect.y = (1.0f - scaleheight) / 2.0f;
+ 
+ 		camera.rect = rect;
+@@ -63,7 +63,7 @@ VertData mainTransform(VertData v_in)
+ 		rect.width = scalewidth;
+ 		rect.height = 1.0f;
+ 		rect.x = (1.0f - scalewidth) / 2.0f;
+-		rect.y = 0;
++		rect.y = 0.0;
+ 
+ 		camera.rect = rect;
+ 	}
+@@ -72,7 +72,7 @@ VertData mainTransform(VertData v_in)
+ 
+ float4 mainImage(VertData v_in) : TARGET
+ {
+-	if (v_in.uv.x < 0 || v_in.uv.x > 1 || v_in.uv.y < 0 || v_in.uv.y > 1)
++	if (v_in.uv.x < 0.0 || v_in.uv.x > 1.0 || v_in.uv.y < 0.0 || v_in.uv.y > 1.0)
+ 	{
+ 		return borderColor;
+ 	}
+diff --git a/data/examples/background_removal.effect b/data/examples/background_removal.effect
+index 9b6da09..0ff691e 100644
+--- a/data/examples/background_removal.effect
++++ b/data/examples/background_removal.effect
+@@ -36,7 +36,7 @@ struct VertDataOut {
+ 	float2 uv2 : TEXCOORD1;
+ };
+ 
+-float dot(float3 a,float3 b){
++float sf_dot(float3 a,float3 b){
+ 	return a.x*b.x+a.y*b.y+a.z*b.z;
+ }
+ 
+@@ -47,15 +47,15 @@ float4 Convert601to709(float4 rgba)
+ {
+ 	float3 s1 = rgba.rgb;
+ 	s1 = s1.rrr * float3(0.299, -0.1495 / 0.886, 0.5) + s1.ggg * float3(0.587, -0.2935 / 0.886, -0.2935 / 0.701) + s1.bbb * float3(0.114, 0.5, -0.057 / 0.701); // RGB to Y'CbCr, BT.601 [SD] colorspace
+-	return (s1.rrr + float3(0, -0.1674679 / 0.894, 1.8556) * s1.ggg + float3(1.5748, -0.4185031 / 0.894, 0) * s1.bbb).rgbb; // Y'CbCr to RGB output, BT.709 [HD] colorspace
++	return (s1.rrr + float3(0.0, -0.1674679 / 0.894, 1.8556) * s1.ggg + float3(1.5748, -0.4185031 / 0.894, 0.0) * s1.bbb).rgbb; // Y'CbCr to RGB output, BT.709 [HD] colorspace
+ }
+ 
+ //BT.709 to BT.601
+ float4 Convert709to601(float4 rgba)
+ {
+ 	float3 s1 = rgba.rgb;
+-	s1 = float3(dot(float3(.2126, .7152, .0722), s1), dot(float3(-.1063 / .9278, -.3576 / .9278, .5), s1), dot(float3(.5, -.3576 / .7874, -.0361 / .7874), s1));
+-	return float3(s1.x + 1.402*s1.z, dot(s1, float3(1, -.202008 / .587, -.419198 / .587)), s1.x + 1.772*s1.y).rgbb;
++	s1 = float3(sf_dot(float3(.2126, .7152, .0722), s1), sf_dot(float3(-.1063 / .9278, -.3576 / .9278, .5), s1), sf_dot(float3(.5, -.3576 / .7874, -.0361 / .7874), s1));
++	return float3(s1.x + 1.402*s1.z, sf_dot(s1, float3(1.0, -.202008 / .587, -.419198 / .587)), s1.x + 1.772*s1.y).rgbb;
+ }
+ 
+ VertDataOut VSDefault(VertDataIn v_in)
+@@ -97,7 +97,7 @@ float4 PSColorMaskRGBA(VertDataOut v_in) : TARGET
+ 			abs(shadowRGB.g - rgba.g) <= Tolerance &&
+ 			abs(shadowRGB.b - rgba.b) <= Tolerance))
+ 	{
+-		rgba.rgba = float4(0,0,0,0);
++		rgba.rgba = float4(0.0,0.0,0.0,0.0);
+ 	}
+ 	return rgba;
+ }
+diff --git a/data/examples/blend_opacity.shader b/data/examples/blend_opacity.shader
+index 608e48b..4a53c28 100644
+--- a/data/examples/blend_opacity.shader
++++ b/data/examples/blend_opacity.shader
+@@ -47,7 +47,7 @@ float4 mainImage(VertData v_in) : TARGET
+ {
+ 	float4 point_color = image.Sample(textureSampler, v_in.uv);
+ 	float luminance = 0.299*point_color.r+0.587*point_color.g+0.114*point_color.b;
+-	float4 gray = float4(luminance,luminance,luminance, 1);
++	float4 gray = float4(luminance,luminance,luminance, 1.0);
+ 
+ 	float2 lPos = (v_in.uv * uv_scale + uv_offset) / clamp(Spread, 0.25, 10.0);
+ 	float time = (elapsed_time * clamp(Speed, -5.0, 5.0)) / clamp(Spread, 0.25, 10.0);
+@@ -56,7 +56,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 	if (point_color.a > 0.0 || Apply_To_Alpha_Layer == false)
+ 	{
+ 		//set opacity and direction
+-		float opacity = (-1 * lPos.x) * 0.5;
++		float opacity = (-1.0 * lPos.x) * 0.5;
+ 
+ 		if (Rotational && (Vertical == false))
+ 		{
+@@ -68,7 +68,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 
+ 		if (Vertical && (Rotational == false))
+ 		{
+-			opacity = (-1 * lPos.y) * 0.5;
++			opacity = (-1.0 * lPos.y) * 0.5;
+ 		}
+ 
+ 		opacity += time;
+diff --git a/data/examples/blink.shader b/data/examples/blink.shader
+index 3df310b..ce372d3 100644
+--- a/data/examples/blink.shader
++++ b/data/examples/blink.shader
+@@ -10,5 +10,5 @@ float4 mainImage(VertData v_in) : TARGET
+ {
+ 	float4 color = image.Sample(textureSampler, v_in.uv);
+ 	float t = elapsed_time * speed;
+-	return float4(color.r, color.g, color.b, color.a * (1 + sin(t)) / 2);
++	return float4(color.r, color.g, color.b, color.a * (1.0 + sin(t)) / 2.0);
+ }
+diff --git a/data/examples/border.shader b/data/examples/border.shader
+index 93fae3e..2224ac4 100644
+--- a/data/examples/border.shader
++++ b/data/examples/border.shader
+@@ -2,7 +2,7 @@ uniform float4 borderColor;
+ 
+ float4 mainImage(VertData v_in) : TARGET
+ {
+-    if (v_in.uv.x < 0 || v_in.uv.x > 1 || v_in.uv.y < 0 || v_in.uv.y > 1)
++    if (v_in.uv.x < 0.0 || v_in.uv.x > 1.0 || v_in.uv.y < 0.0 || v_in.uv.y > 1.0)
+     {
+         return borderColor;
+     }
+diff --git a/data/examples/burn.shader b/data/examples/burn.shader
+index 3f7e5a2..288358f 100644
+--- a/data/examples/burn.shader
++++ b/data/examples/burn.shader
+@@ -1,7 +1,7 @@
+ //Burn shader by Charles Fettinger (https://github.com/Oncorporation)  4/2019
+ //for use with obs-shaderfilter 1.0
+ //Converted to OpenGL by Exeldro February 17, 2022
+-float4 mod(float4 x, float4 y)
++float4 sf_mod(float4 x, float4 y)
+ {
+ 	return x - y * floor(x / y);
+ }
+@@ -21,7 +21,7 @@ float2 fade(float2 t) {
+ 	return t * t* t* (t * (t * 6.0 - 15.0) + 10.0);
+ }
+ 
+-float dot(float2 a,float2 b){
++float sf_dot(float2 a,float2 b){
+ 	return a.x*b.x+a.y*b.y;
+ }
+ 
+@@ -44,15 +44,15 @@ float cnoise(float2 P)
+ 	float2 g10 = float2(gx.y, gy.y);
+ 	float2 g01 = float2(gx.z, gy.z);
+ 	float2 g11 = float2(gx.w, gy.w);
+-	float4 norm = taylorInvSqrt(float4(dot(g00, g00), dot(g01, g01), dot(g10, g10), dot(g11, g11)));
++	float4 norm = taylorInvSqrt(float4(sf_dot(g00, g00), sf_dot(g01, g01), sf_dot(g10, g10), sf_dot(g11, g11)));
+ 	g00 *= norm.x;
+ 	g01 *= norm.y;
+ 	g10 *= norm.z;
+ 	g11 *= norm.w;
+-	float n00 = dot(g00, float2(fx.x, fy.x));
+-	float n10 = dot(g10, float2(fx.y, fy.y));
+-	float n01 = dot(g01, float2(fx.z, fy.z));
+-	float n11 = dot(g11, float2(fx.w, fy.w));
++	float n00 = sf_dot(g00, float2(fx.x, fy.x));
++	float n10 = sf_dot(g10, float2(fx.y, fy.y));
++	float n01 = sf_dot(g01, float2(fx.z, fy.z));
++	float n11 = sf_dot(g11, float2(fx.w, fy.w));
+ 	float2 fade_xy = fade(Pf.xy);
+ 	float2 n_x = lerp(float2(n00, n01), float2(n10, n11), fade_xy.x);
+ 	float n_xy = lerp(n_x.x, n_x.y, fade_xy.y);
+@@ -63,7 +63,7 @@ float pnoise(float2 P, float2 rep)
+ {
+ 	float4 Pi = floor(P.xyxy) + float4(0.0, 0.0, 1.0, 1.0);
+ 	float4 Pf = frac(P.xyxy) - float4(0.0, 0.0, 1.0, 1.0);
+-	Pi = mod(Pi, rep.xyxy); // To create noise with explicit period
++	Pi = sf_mod(Pi, rep.xyxy); // To create noise with explicit period
+ 	Pi = mod289(Pi);        // To avoid truncation effects in permutation
+ 	float4 ix = Pi.xzxz;
+ 	float4 iy = Pi.yyww;
+@@ -78,15 +78,15 @@ float pnoise(float2 P, float2 rep)
+ 	float2 g10 = float2(gx.y, gy.y);
+ 	float2 g01 = float2(gx.z, gy.z);
+ 	float2 g11 = float2(gx.w, gy.w);
+-	float4 norm = taylorInvSqrt(float4(dot(g00, g00), dot(g01, g01), dot(g10, g10), dot(g11, g11)));
++	float4 norm = taylorInvSqrt(float4(sf_dot(g00, g00), sf_dot(g01, g01), sf_dot(g10, g10), sf_dot(g11, g11)));
+ 	g00 *= norm.x;
+ 	g01 *= norm.y;
+ 	g10 *= norm.z;
+ 	g11 *= norm.w;
+-	float n00 = dot(g00, float2(fx.x, fy.x));
+-	float n10 = dot(g10, float2(fx.y, fy.y));
+-	float n01 = dot(g01, float2(fx.z, fy.z));
+-	float n11 = dot(g11, float2(fx.w, fy.w));
++	float n00 = sf_dot(g00, float2(fx.x, fy.x));
++	float n10 = sf_dot(g10, float2(fx.y, fy.y));
++	float n01 = sf_dot(g01, float2(fx.z, fy.z));
++	float n11 = sf_dot(g11, float2(fx.w, fy.w));
+ 	float2 fade_xy = fade(Pf.xy);
+ 	float2 n_x = lerp(float2(n00, n01), float2(n10, n11), fade_xy.x);
+ 	float n_xy = lerp(n_x.x, n_x.y, fade_xy.y);
+@@ -113,13 +113,13 @@ float4 mainImage(VertData v_in) : TARGET
+ 	float4 smoke = float4(1.0,1.0,1.0,1.0);
+ 	float4 result = smoke;
+ 	float t = elapsed_time * Speed;
+-	float cycle = 1 - max((sin(t) * 2) - 1, 0); //create a negative cycle time as a delay
++	float cycle = 1.0 - max((sin(t) * 2.0) - 1.0, 0.0); //create a negative cycle time as a delay
+ 	float2 dir = float2(Smoke_Horizonal_Speed, Smoke_Vertical_Speed);
+ 	//float largestDistance = sqrt(pow(uv_size.x, 2) + pow(uv_size.y, 2));
+ 
+ 	float perlin = 0.5;
+-	float smoke_perlin = 0;
+-	float scale = 1;
++	float smoke_perlin = 0.0;
++	float scale = 1.0;
+ 	float w = 0.5;	
+ 
+ 	for (int i = 0; i < Iterations; i++) {
+@@ -136,7 +136,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 
+ 	//float toPoint = abs(length(v_in.uv - (v_in.uv * .5)) / ((1.0001 - t) * largestDistance));
+ 	if (!Animated)
+-		cycle = 1;
++		cycle = 1.0;
+ 	float d = clamp(((Dissolve_Value * cycle + perlin) ) - 1.0, -.01, 0.99);
+ 	float overOne = saturate(d * Gradient_Adjust);
+ 	float4 burn = Burn_Gradient.Sample(textureSampler, float2(overOne, 0.5));
+@@ -148,7 +148,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 		result = float4(perlin, perlin, perlin, 1.0) * burn;
+ 	}	
+ 
+-	if (smoke_perlin > 0) {
++	if (smoke_perlin > 0.0) {
+ 		smoke *= smoke_perlin;
+ 		if (result.a <= 0.04)
+ 			result = float4(smoke.rgb, smoke_perlin);
+diff --git a/data/examples/cartoon.effect b/data/examples/cartoon.effect
+index 54df4ba..f40ec7f 100644
+--- a/data/examples/cartoon.effect
++++ b/data/examples/cartoon.effect
+@@ -58,16 +58,16 @@ float3 hsv2rgb(float3 c)
+ 
+ float fit(float v, int factor)
+ {
+-    return round(v * factor) / factor;
++    return round(v * float(factor)) / float(factor);
+ }
+ 
+ float hue_wrap(float h)
+ {
+-    return fmod(h + 1, 2) - 1;
+-    if(h > 1)
+-        return h - 2;
+-    if(h < -1)
+-        return h + 2;
++    return fmod(h + 1.0, 2.0) - 1.0;
++    if(h > 1.0)
++        return h - 2.0;
++    if(h < -1.0)
++        return h + 2.0;
+     return h;
+ }
+ 
+diff --git a/data/examples/cell_shaded.shader b/data/examples/cell_shaded.shader
+index f2129ba..275a969 100644
+--- a/data/examples/cell_shaded.shader
++++ b/data/examples/cell_shaded.shader
+@@ -28,24 +28,24 @@ uniform string notes<
+ 
+ float4 mainImage(VertData v_in) : TARGET
+ {
+-	float radiusSteps = clamp(Radius_Steps, 0, 20);
+-	float angleSteps = clamp(Angle_Steps, 1, 20);
++	float radiusSteps = float(clamp(Radius_Steps, 0, 20));
++	float angleSteps = float(clamp(Angle_Steps, 1, 20));
+ 	float PI = 3.1415926535897932384626433832795;//acos(-1);
+ 	int totalSteps = int(radiusSteps * angleSteps);
+-	float minRadius = (3 * uv_pixel_interval.y);
+-	float maxRadius = (24 * uv_pixel_interval.y);
++	float minRadius = (3.0 * uv_pixel_interval.y);
++	float maxRadius = (24.0 * uv_pixel_interval.y);
+ 
+-	float angleDelta = ((2 * PI) / angleSteps);
++	float angleDelta = ((2.0 * PI) / angleSteps);
+ 	float radiusDelta = ((maxRadius - minRadius) / radiusSteps);
+ 
+ 	float4 c0 = image.Sample(textureSampler, v_in.uv);
+ 	float4 origColor = c0;
+-	float4 accumulatedColor = float4(0,0,0,0);
++	float4 accumulatedColor = float4(0.0,0.0,0.0,0.0);
+ 
+-	for (int radiusStep = 0; radiusStep < radiusSteps; radiusStep++) {
+-		float radius = minRadius + radiusStep * radiusDelta;
++	for (int radiusStep = 0; float(radiusStep) < radiusSteps; radiusStep++) {
++		float radius = minRadius + float(radiusStep) * radiusDelta;
+ 
+-		for (float angle=0; angle <(2*PI); angle += angleDelta) {
++		for (float angle=0.0; angle <(2.0*PI); angle += angleDelta) {
+ 			float2 currentCoord;
+ 
+ 			float xDiff = radius * cos(angle);
+@@ -54,8 +54,8 @@ float4 mainImage(VertData v_in) : TARGET
+ 			currentCoord = v_in.uv + float2(xDiff, yDiff);
+ 			float4 currentColor = image.Sample(textureSampler, currentCoord);
+ 			float4 colorDiff = abs(c0 - currentColor);
+-			float currentFraction = (radiusSteps + 1 - radiusStep) / (radiusSteps + 1);
+-			accumulatedColor +=  currentFraction * colorDiff / totalSteps;
++			float currentFraction = (radiusSteps + 1.0 - float(radiusStep)) / (radiusSteps + 1.0);
++			accumulatedColor +=  currentFraction * colorDiff / float(totalSteps);
+ 			
+ 		}
+ 	}
+diff --git a/data/examples/circle-mask-filter.shader b/data/examples/circle-mask-filter.shader
+index b0d8d17..5cbae87 100644
+--- a/data/examples/circle-mask-filter.shader
++++ b/data/examples/circle-mask-filter.shader
+@@ -46,15 +46,15 @@ uniform int Source_Offset_Y<
+ 
+ uniform bool Antialiasing = true;
+ #define Smoothness 100.00
+-#define AAwidth 4
++#define AAwidth 4.0
+ 
+ #define uv_pi uv_pixel_interval
+ 
+ float4 mainImage( VertData v_in ) : TARGET
+ {
+ 	float2 uv = v_in.uv;
+-	float2 coffset = float2(Circle_Offset_X, Circle_Offset_Y)/uv_size;
+-	float2 soffset = float2( Source_Offset_X, Source_Offset_Y )/uv_size;
++	float2 coffset = float2(float(Circle_Offset_X), float(Circle_Offset_Y))/uv_size;
++	float2 soffset = float2( float(Source_Offset_X), float(Source_Offset_Y) )/uv_size;
+ 
+ 	float radius = Radius * 0.01;
+ 	float smwidth = radius * Smoothness * 0.01; 
+diff --git a/data/examples/clock_digital_led.shader b/data/examples/clock_digital_led.shader
+index b627d07..7053233 100644
+--- a/data/examples/clock_digital_led.shader
++++ b/data/examples/clock_digital_led.shader
+@@ -151,8 +151,8 @@ float4 mainImage(VertData v_in) : TARGET
+ 			timeSecs = elapsed_time_start;
+ 		}
+ 
+-		timeSecs += offsetSeconds + offsetHours*3600;
+-		if(timeSecs < 0)
++		timeSecs += float(offsetSeconds + offsetHours*3600);
++		if(timeSecs < 0.0)
+ 			timeSecs = 0.9999-timeSecs;
+ 		seg += showNum(uv,int(mod(timeSecs,60.0)),false);
+ 		
+diff --git a/data/examples/clock_digital_nixie.shader b/data/examples/clock_digital_nixie.shader
+index 300a01a..d89bc2b 100644
+--- a/data/examples/clock_digital_nixie.shader
++++ b/data/examples/clock_digital_nixie.shader
+@@ -77,7 +77,7 @@ float psrdnoise(float2 x, float2 period, float alpha, out float2 gradient)
+ 	float2 dn1 = w4.y*g1 + dw.y*x1;
+ 	float2 dn2 = w4.z*g2 + dw.z*x2;
+ 	gradient = 10.9*(dn0 + dn1 + dn2);
+-	return 10.9*n;
++	return 10.9*float(n);
+ }
+ 
+ // Compute the shortest distance from p
+@@ -394,8 +394,8 @@ float4 mainImage(VertData v_in) : TARGET
+ 	}else if(timeMode == 4){
+ 		time = elapsed_time_start;
+ 	}
+-    time += offsetSeconds + offsetHours * 3600;
+-    if(time < 0)
++    time += float(offsetSeconds + offsetHours * 3600);
++    if(time < 0.0)
+ 		time = 0.9999-time;
+     float2 p = -3.0+uv*50.0 - float2(0.0,9.0);
+ 
+diff --git a/data/examples/color_grade_filter.shader b/data/examples/color_grade_filter.shader
+index 4fc56dd..afa0ecb 100644
+--- a/data/examples/color_grade_filter.shader
++++ b/data/examples/color_grade_filter.shader
+@@ -34,9 +34,9 @@ uniform int lut_offset_percent<
+ 
+ float4 mainImage(VertData v_in) : TARGET
+ {
+-	float lut_amount = clamp(lut_amount_percent *.01, -2.0, 2.0);
+-	float lut_scale = clamp(lut_scale_percent *.01,-2.0, 2.0);
+-	float lut_offset = clamp(lut_offset_percent *.01,-2.0, 2.0);
++	float lut_amount = clamp(float(lut_amount_percent) *.01, -2.0, 2.0);
++	float lut_scale = clamp(float(lut_scale_percent) *.01,-2.0, 2.0);
++	float lut_offset = clamp(float(lut_offset_percent) *.01,-2.0, 2.0);
+ 
+ 	float4 textureColor = image.Sample(textureSampler, v_in.uv);
+ 	float lumaLevel = textureColor.r * 0.2126 +  textureColor.g * 0.7152 + textureColor.b * 0.0722;
+diff --git a/data/examples/crt-curvature.shader b/data/examples/crt-curvature.shader
+index 0fbff47..6c153df 100644
+--- a/data/examples/crt-curvature.shader
++++ b/data/examples/crt-curvature.shader
+@@ -30,7 +30,7 @@ float4 mainImage(VertData v_in) : TARGET
+     if (feathering >= .01) {
+         float2 borderArea = float2(0.5, 0.5) * feathering / 100.0;
+         float2 borderDistance = (float2(0.5, 0.5) - abs(bent - float2(0.5, 0.5))) / float2(0.5, 0.5);
+-        borderDistance = (min(borderDistance - float2(0.5, 0.5) * feathering / 100.0, 0) + borderArea) / borderArea;
++        borderDistance = (min(borderDistance - float2(0.5, 0.5) * feathering / 100.0, 0.0) + borderArea) / borderArea;
+         float borderFade = sin(borderDistance.x * 1.570796326) * sin(borderDistance.y * 1.570796326);
+         return lerp(border, image.Sample(textureSampler, bent), borderFade);
+     }
+diff --git a/data/examples/cube_rotating.shader b/data/examples/cube_rotating.shader
+index ab51c85..7b2c475 100644
+--- a/data/examples/cube_rotating.shader
++++ b/data/examples/cube_rotating.shader
+@@ -33,39 +33,39 @@ uniform texture2d other_image3;
+ float4 mainImage(VertData v_in) : TARGET
+ {
+ 	float t = elapsed_time * speed;
+-	float4 c = float4(0,0,0,0);
++	float4 c = float4(0.0,0.0,0.0,0.0);
+ 	for(float side = 0.0; side<4.0; side += 1.0){
+-		float left = cos(t+((side*0.5-0.25)*PI))/2+0.5;
+-		float right = cos(t+((side*0.5+0.25)*PI))/2+0.5;
++		float left = cos(t+((side*0.5-0.25)*PI))/2.0+0.5;
++		float right = cos(t+((side*0.5+0.25)*PI))/2.0+0.5;
+ 		if(left < right){
+ 			float2 uv;
+ 			uv.x = (v_in.uv.x-left)/(right-left);
+-			float left_size = 1.0 +sin(t+((side*0.5-0.25)*PI))/2+0.5;
+-			float right_size = 1.0 + sin(t+((side*0.5+0.25)*PI))/2+0.5;
++			float left_size = 1.0 +sin(t+((side*0.5-0.25)*PI))/2.0+0.5;
++			float right_size = 1.0 + sin(t+((side*0.5+0.25)*PI))/2.0+0.5;
+ 			float size = (uv.x * right_size) + ((1.0-uv.x) * left_size);
+ 			uv.y = (v_in.uv.y-0.5)*size+0.5;
+-			float4 sample = float4(0,0,0,0);
++			float4 sf_sample = float4(0.0,0.0,0.0,0.0);
+ 			if(images <= 1 || side == 0.0){
+-				sample = image.Sample(textureSampler, uv);
++				sf_sample = image.Sample(textureSampler, uv);
+ 			}else if(images == 2){
+ 				if(side == 1.0 || side == 3.0){
+-					sample = other_image1.Sample(textureSampler, uv);
++					sf_sample = other_image1.Sample(textureSampler, uv);
+ 				}else{
+-					sample = image.Sample(textureSampler, uv);
++					sf_sample = image.Sample(textureSampler, uv);
+ 				}
+ 			}else if(images == 4){
+ 				if(side == 1.0){
+-					sample = other_image1.Sample(textureSampler, uv);
++					sf_sample = other_image1.Sample(textureSampler, uv);
+ 				}else if(side == 2.0){
+-					sample = other_image2.Sample(textureSampler, uv);
++					sf_sample = other_image2.Sample(textureSampler, uv);
+ 				}else if(side == 3.0){
+-					sample = other_image3.Sample(textureSampler, uv);
++					sf_sample = other_image3.Sample(textureSampler, uv);
+ 				}else{
+-					sample = image.Sample(textureSampler, uv);
++					sf_sample = image.Sample(textureSampler, uv);
+ 				}
+ 			}
+-			if(sample.a > 0.0){
+-				c += float4(sample.rgb*(1.0-abs((left+right)/2.0-0.5)*shadow),sample.a);
++			if(sf_sample.a > 0.0){
++				c += float4(sf_sample.rgb*(1.0-abs((left+right)/2.0-0.5)*shadow),sf_sample.a);
+ 			}
+ 		}
+ 	}
+diff --git a/data/examples/cut_rect_per_corner.shader b/data/examples/cut_rect_per_corner.shader
+index 5e6683f..1334eac 100644
+--- a/data/examples/cut_rect_per_corner.shader
++++ b/data/examples/cut_rect_per_corner.shader
+@@ -70,14 +70,14 @@ float4 mainImage(VertData v_in) : TARGET
+     int corner_bottom = corner_bl>corner_br?corner_bl:corner_br;
+     int corner_left = corner_tl>corner_bl?corner_tl:corner_bl;
+     
+-    if(image.Sample(textureSampler, v_in.uv + float2(corner_right*uv_pixel_interval.x,0)).a < alpha_cut_off){
++    if(image.Sample(textureSampler, v_in.uv + float2(float(corner_right)*uv_pixel_interval.x,0.0)).a < alpha_cut_off){
+         closedEdgeX = corner_right;
+-    }else if(image.Sample(textureSampler, v_in.uv + float2(-corner_left*uv_pixel_interval.x,0)).a < alpha_cut_off){
++    }else if(image.Sample(textureSampler, v_in.uv + float2(-float(corner_left)*uv_pixel_interval.x,0.0)).a < alpha_cut_off){
+         closedEdgeX = -corner_left;
+     }
+-    if(image.Sample(textureSampler, v_in.uv + float2(0,corner_bottom*uv_pixel_interval.y)).a < alpha_cut_off){
++    if(image.Sample(textureSampler, v_in.uv + float2(0.0,float(corner_bottom)*uv_pixel_interval.y)).a < alpha_cut_off){
+         closedEdgeY = corner_bottom;
+-    }else if(image.Sample(textureSampler, v_in.uv + float2(0,-corner_top*uv_pixel_interval.y)).a < alpha_cut_off){
++    }else if(image.Sample(textureSampler, v_in.uv + float2(0.0,-float(corner_top)*uv_pixel_interval.y)).a < alpha_cut_off){
+         closedEdgeY = -corner_top;
+     }
+     if(closedEdgeX == 0 && closedEdgeY == 0){
+@@ -85,13 +85,13 @@ float4 mainImage(VertData v_in) : TARGET
+     }
+     if(closedEdgeX != 0){
+         [loop] for(int x = 1;x<corner_right;x++){
+-            if(image.Sample(textureSampler, v_in.uv + float2(x*uv_pixel_interval.x, 0)).a < alpha_cut_off){
++            if(image.Sample(textureSampler, v_in.uv + float2(float(x)*uv_pixel_interval.x, 0.0)).a < alpha_cut_off){
+                 closedEdgeX = x;
+                 break;
+             }
+         }
+         [loop] for(int x = 1;x<corner_left;x++){
+-            if(image.Sample(textureSampler, v_in.uv + float2(-x*uv_pixel_interval.x, 0)).a < alpha_cut_off){
++            if(image.Sample(textureSampler, v_in.uv + float2(-float(x)*uv_pixel_interval.x, 0.0)).a < alpha_cut_off){
+                 closedEdgeX = -x;
+                 break;
+             }
+@@ -99,13 +99,13 @@ float4 mainImage(VertData v_in) : TARGET
+     }
+     if(closedEdgeY != 0){
+         [loop] for(int y = 1;y<corner_bottom;y++){
+-            if(image.Sample(textureSampler, v_in.uv + float2(0, y*uv_pixel_interval.y)).a < alpha_cut_off){
++            if(image.Sample(textureSampler, v_in.uv + float2(0.0, float(y)*uv_pixel_interval.y)).a < alpha_cut_off){
+                 closedEdgeY = y;
+                 break;
+             }
+         }
+         [loop] for(int y = 1;y<corner_top;y++){
+-            if(image.Sample(textureSampler, v_in.uv + float2(0, -y*uv_pixel_interval.y)).a < alpha_cut_off){
++            if(image.Sample(textureSampler, v_in.uv + float2(0.0, -float(y)*uv_pixel_interval.y)).a < alpha_cut_off){
+                 closedEdgeY = -y;
+                 break;
+             }
+@@ -162,11 +162,11 @@ float4 mainImage(VertData v_in) : TARGET
+             return pixel;
+         }
+     }
+-    float d = closedEdgeXabs+closedEdgeYabs;
+-    if(d>corner_radius){
+-        if(d-corner_radius <= border_thickness){
++    float d = float(closedEdgeXabs+closedEdgeYabs);
++    if(d>float(corner_radius)){
++        if(d-float(corner_radius) <= float(border_thickness)){
+             float4 fade_color = border_color;
+-            fade_color.a = border_alpha_end + ((d-corner_radius)/ float(border_thickness))*(border_alpha_start-border_alpha_end);
++            fade_color.a = border_alpha_end + ((d-float(corner_radius))/ float(border_thickness))*(border_alpha_start-border_alpha_end);
+             return fade_color;
+         }else{
+             return pixel;
+diff --git a/data/examples/cylinder.shader b/data/examples/cylinder.shader
+index f2d2386..5a4f6e4 100644
+--- a/data/examples/cylinder.shader
++++ b/data/examples/cylinder.shader
+@@ -17,13 +17,13 @@ float4 mainImage(VertData v_in) : TARGET
+ {
+     float2 uv = v_in.uv;
+     uv.x -= 0.5;
+-    float bend = sqrt(1.0 - uv.x*uv.x*4);
++    float bend = sqrt(1.0 - uv.x*uv.x*4.0);
+     uv.y = uv.y/(1.0 - cylinder_factor)-bend*cylinder_factor;
+-    uv.y-=cylinder_factor/2;
+-    uv.x /= 2;
++    uv.y-=cylinder_factor/2.0;
++    uv.x /= 2.0;
+     uv.x += 0.5;
+     float4 front_color = image.Sample(textureSampler, uv);
+-    front_color.rgb *= bend/2+0.5;
++    front_color.rgb *= bend/2.0+0.5;
+     if(front_color.a >= 1.0)
+         return front_color;
+     
+@@ -32,16 +32,16 @@ float4 mainImage(VertData v_in) : TARGET
+     if(abs(uv.x) < background_cut)
+         return front_color;
+     uv.y = uv.y/(1.0 - cylinder_factor)+bend*cylinder_factor;
+-    uv.y-=cylinder_factor/2;
+-    uv.x /= 2;
+-    if(uv.x > 0){
++    uv.y-=cylinder_factor/2.0;
++    uv.x /= 2.0;
++    if(uv.x > 0.0){
+         uv.x = 1.0 - uv.x;
+     }else{
+-        uv.x = 0 - uv.x;
++        uv.x = 0.0 - uv.x;
+     }
+ 
+     float4 back_color = image.Sample(textureSampler, uv);
+-    back_color.rgb *=  0.5-bend/2;
++    back_color.rgb *=  0.5-bend/2.0;
+     front_color.rgb *= front_color.a;
+     front_color.rgb += back_color.rgb * (1.0 - front_color.a) * back_color.a;
+     front_color.a = back_color.a * (1.0 - front_color.a) + front_color.a;
+diff --git a/data/examples/dead-pixel-fixer.shader b/data/examples/dead-pixel-fixer.shader
+index 7bca96a..a4bd28c 100644
+--- a/data/examples/dead-pixel-fixer.shader
++++ b/data/examples/dead-pixel-fixer.shader
+@@ -41,7 +41,7 @@ float4 mainImage( VertData v_in ) : TARGET
+ {
+ 	float2 uv = v_in.uv;
+ 	float2 pos = v_in.pos.xy;
+-	float2 dp_pos = clamp( float2(Dead_Pixel_X, Dead_Pixel_Y), float2(0.0,0.0), uv_size - 1);
++	float2 dp_pos = clamp( float2(float(Dead_Pixel_X), float(Dead_Pixel_Y)), float2(0.0,0.0), uv_size - 1.0);
+ 	float4 obstex = image.Sample(textureSampler, uv);
+ 	float3 color;
+ 
+diff --git a/data/examples/digital-rain.shader b/data/examples/digital-rain.shader
+index fc0a16a..9f958b3 100644
+--- a/data/examples/digital-rain.shader
++++ b/data/examples/digital-rain.shader
+@@ -34,7 +34,7 @@ uniform float glow_contrast<
+ > = 1.0;
+ 
+ 
+-float mod(float x, float y)
++float sf_mod(float x, float y)
+ {
+   return x - y * floor(x/y);
+ }
+@@ -57,7 +57,7 @@ float text(float2 fragCoord)
+ 
+ float3 rain(float2 fragCoord)
+ {
+-	fragCoord.x -= mod(fragCoord.x, 16.);   
++	fragCoord.x -= sf_mod(fragCoord.x, 16.);   
+     float offset=sin(fragCoord.x*15.);
+     float speed=(cos(fragCoord.x*3.)*.3+.7)*rain_speed;
+    
+diff --git a/data/examples/displacement_map.shader b/data/examples/displacement_map.shader
+index 3191b52..62e3262 100644
+--- a/data/examples/displacement_map.shader
++++ b/data/examples/displacement_map.shader
+@@ -20,9 +20,9 @@ float4 mainImage(VertData v_in) : TARGET
+ 
+     float2 displace_strength = float2(displacement_x, displacement_y) / uv_size;
+     float4 displace = float4(
+-      (map.r * 2) - 1,
+-      (map.g * 2) - 1,
+-      (map.b * 2) - 1,
++      (map.r * 2.0) - 1.0,
++      (map.g * 2.0) - 1.0,
++      (map.b * 2.0) - 1.0,
+       map.a
+     );
+ 
+diff --git a/data/examples/displacement_map_advanced.shader b/data/examples/displacement_map_advanced.shader
+index 8a59ade..611655f 100644
+--- a/data/examples/displacement_map_advanced.shader
++++ b/data/examples/displacement_map_advanced.shader
+@@ -108,9 +108,9 @@ float4 mainImage(VertData v_in) : TARGET
+ 
+   float2 displace_strength = float2(displacement_x, displacement_y) / uv_size;
+   float4 displace = float4(
+-    (map_rgba.r * 2) - 1,
+-    (map_rgba.g * 2) - 1,
+-    (map_rgba.b * 2) - 1,
++    (map_rgba.r * 2.0) - 1.0,
++    (map_rgba.g * 2.0) - 1.0,
++    (map_rgba.b * 2.0) - 1.0,
+     map_rgba.a
+   );
+ 
+@@ -130,7 +130,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 
+   float4 base_rgba;
+ 
+-  if(chromatic_aberration) {
++  if(chromatic_aberration != 0.0) {
+     float4 base_r = image.Sample(textureSampler, v_in.uv + displace_uv - chromatic_aberration * displace_uv);
+     float4 base_g = image.Sample(textureSampler, v_in.uv + displace_uv);
+     float4 base_b = image.Sample(textureSampler, v_in.uv + displace_uv + chromatic_aberration * displace_uv);
+@@ -140,7 +140,7 @@ float4 mainImage(VertData v_in) : TARGET
+     base_rgba = image.Sample(textureSampler, v_in.uv + displace_uv);
+   }
+ 
+-  if (blur_size > 0 && displace.a > 0) {
++  if (blur_size > 0.0 && displace.a > 0.0) {
+     float4 oc = base_rgba;
+     float transparent = oc.a;
+     int count = 1;
+@@ -156,7 +156,7 @@ float4 mainImage(VertData v_in) : TARGET
+           size *= displace.b;
+         }
+ 
+-        if (chromatic_aberration) {
++        if(chromatic_aberration != 0.0) {
+           float4 sc_r = image.Sample(textureSampler, v_in.uv + displace_uv - chromatic_aberration*displace_uv + float2(cos(d),sin(d)) * size * i / uv_size);
+           float4 sc_g = image.Sample(textureSampler, v_in.uv + displace_uv + float2(cos(d),sin(d)) * size * i / uv_size);
+           float4 sc_b = image.Sample(textureSampler, v_in.uv + displace_uv + chromatic_aberration*displace_uv + float2(cos(d),sin(d)) * size * i / uv_size);
+@@ -177,7 +177,7 @@ float4 mainImage(VertData v_in) : TARGET
+     if (samples > 0.0)
+       base_rgba /= samples;
+ 
+-    base_rgba.a = transparent / count; 
++    base_rgba.a = transparent / float(count); 
+   }
+ 
+   if (blue_affects_colorize) {
+diff --git a/data/examples/displacement_map_advanced_invert.shader b/data/examples/displacement_map_advanced_invert.shader
+index 8d3d1c2..f330bcd 100644
+--- a/data/examples/displacement_map_advanced_invert.shader
++++ b/data/examples/displacement_map_advanced_invert.shader
+@@ -108,9 +108,9 @@ float4 mainImage(VertData v_in) : TARGET
+ 
+   float2 displace_strength = float2(displacement_x, displacement_y) / uv_size;
+   float4 displace = float4(
+-    (map_rgba.r * 2) - 1,
+-    (map_rgba.g * 2) - 1,
+-    (map_rgba.b * 2) - 1,
++    (map_rgba.r * 2.0) - 1.0,
++    (map_rgba.g * 2.0) - 1.0,
++    (map_rgba.b * 2.0) - 1.0,
+     map_rgba.a
+   );
+ 
+@@ -130,7 +130,7 @@ float4 mainImage(VertData v_in) : TARGET
+   
+   float4 base_rgba;
+ 
+-  if(chromatic_aberration) {
++  if(chromatic_aberration != 0.0) {
+     float4 base_r = background_layer.Sample(textureSampler, v_in.uv + displace_uv - chromatic_aberration * displace_uv);
+     float4 base_g = background_layer.Sample(textureSampler, v_in.uv + displace_uv);
+     float4 base_b = background_layer.Sample(textureSampler, v_in.uv + displace_uv + chromatic_aberration * displace_uv);
+@@ -140,7 +140,7 @@ float4 mainImage(VertData v_in) : TARGET
+     base_rgba = background_layer.Sample(textureSampler, v_in.uv + displace_uv);
+   }
+ 
+-  if (blur_size > 0 && displace.a > 0) {
++  if (blur_size > 0.0 && displace.a > 0.0) {
+     float4 oc = base_rgba;
+     float transparent = oc.a;
+     int count = 1;
+@@ -156,7 +156,7 @@ float4 mainImage(VertData v_in) : TARGET
+           size *= displace.b;
+         }
+ 
+-        if (chromatic_aberration) {
++        if(chromatic_aberration != 0.0) {
+           float4 sc_r = background_layer.Sample(textureSampler, v_in.uv + displace_uv - chromatic_aberration*displace_uv + float2(cos(d),sin(d)) * size * i / uv_size);
+           float4 sc_g = background_layer.Sample(textureSampler, v_in.uv + displace_uv + float2(cos(d),sin(d)) * size * i / uv_size);
+           float4 sc_b = background_layer.Sample(textureSampler, v_in.uv + displace_uv + chromatic_aberration*displace_uv + float2(cos(d),sin(d)) * size * i / uv_size);
+@@ -177,7 +177,7 @@ float4 mainImage(VertData v_in) : TARGET
+     if (samples > 0.0)
+       base_rgba /= samples;
+ 
+-    base_rgba.a = transparent / count; 
++    base_rgba.a = transparent / float(count); 
+   }
+ 
+   if (blue_affects_colorize) {
+diff --git a/data/examples/displacement_map_invert.shader b/data/examples/displacement_map_invert.shader
+index 8612d6d..288a9ae 100644
+--- a/data/examples/displacement_map_invert.shader
++++ b/data/examples/displacement_map_invert.shader
+@@ -20,9 +20,9 @@ float4 mainImage(VertData v_in) : TARGET
+ 
+     float2 displace_strength = float2(displacement_x, displacement_y) / uv_size;
+     float4 displace = float4(
+-      (map.r * 2) - 1,
+-      (map.g * 2) - 1,
+-      (map.b * 2) - 1,
++      (map.r * 2.0) - 1.0,
++      (map.g * 2.0) - 1.0,
++      (map.b * 2.0) - 1.0,
+       map.a
+     );
+ 
+diff --git a/data/examples/divide_rotate.shader b/data/examples/divide_rotate.shader
+index 1db5855..50ce511 100644
+--- a/data/examples/divide_rotate.shader
++++ b/data/examples/divide_rotate.shader
+@@ -38,12 +38,12 @@ float2 iter(float2 uv, float2 rot, float scale) {
+ 
+ float4 mainImage(VertData v_in) : TARGET
+ {
+- 	float alpha = clamp(alpha_percentage * 0.01, 0.0, 1.0);
+- 	float speed = clamp(speed_percentage * 0.01, -10.0, 10.0);
++ 	float alpha = clamp(float(alpha_percentage) * 0.01, 0.0, 1.0);
++ 	float speed = clamp(float(speed_percentage) * 0.01, -10.0, 10.0);
+ 
+ 	// Normalize coords
+ 	//float2 uv = (v_in.uv * uv_scale + uv_offset);
+-	float2 uv = (float2(v_in.uv.x, (1 - v_in.uv.y)) * uv_scale + uv_offset) - .5 * (v_in.uv * uv_scale + uv_offset);// / v_in.uv.y;
++	float2 uv = (float2(v_in.uv.x, (1.0 - v_in.uv.y)) * uv_scale + uv_offset) - .5 * (v_in.uv * uv_scale + uv_offset);// / v_in.uv.y;
+ 	float2 mouse = (v_in.uv.xy - .5 * v_in.uv.xy) / v_in.uv.y;
+ 
+ 	// Add some time rotation and offset
+@@ -66,7 +66,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 
+     // Border
+     if (uv.x == 0.0 && uv.y == 0.0) {
+-        col = float4(0,0,0,alpha);    
++        col = float4(0.0,0.0,0.0,alpha);    
+     } 
+ 
+     // if not appling to alpha layer, set output alpha
+diff --git a/data/examples/doodle.effect b/data/examples/doodle.effect
+index bc8dcc4..b1f8280 100644
+--- a/data/examples/doodle.effect
++++ b/data/examples/doodle.effect
+@@ -62,7 +62,7 @@ VertData mainTransform(VertData v_in)
+ 	VertData vert_out;
+ 	vert_out.pos = mul(float4(v_in.pos.xyz, 1.0), ViewProj);
+ 	vert_out.uv = v_in.uv * uv_scale + uv_offset;
+-	float time = snap((1 + sin(elapsed_time)) * 0.5, Snap_Percent * .01);
++	float time = snap((1.0 + sin(elapsed_time)) * 0.5, Snap_Percent * .01);
+ 	float rand = snap(rand_f, Snap_Percent *.01);
+ 	float2 noise = rand3(v_in.pos.xyz + float3(time,0.0,0.0)).xy * (Doodle_Scale_Percent * .01);
+ 	vert_out.uv.xy += noise;
+diff --git a/data/examples/drunk.shader b/data/examples/drunk.shader
+index 49ee234..bf5b390 100644
+--- a/data/examples/drunk.shader
++++ b/data/examples/drunk.shader
+@@ -50,20 +50,20 @@ uniform string notes<
+ // Gaussian Blur
+ float Gaussian(float x, float o) {
+ 	const float pivalue = 3.1415926535897932384626433832795;
+-	return (1.0 / (o * sqrt(2.0 * pivalue))) * exp((-(x * x)) / (2 * (o * o)));
++	return (1.0 / (o * sqrt(2.0 * pivalue))) * exp((-(x * x)) / (2.0 * (o * o)));
+ }
+ 
+ 
+ float EaseInOutCircTimer(float t,float b,float c,float d){
+-	t /= d/2;
+-	if (t < 1) return -c/2 * (sqrt(1 - t*t) - 1) + b;
+-	t -= 2;
+-	return c/2 * (sqrt(1 - t*t) + 1) + b;	
++	t /= d/2.0;
++	if (t < 1.0) return -c/2.0 * (sqrt(1.0 - t*t) - 1.0) + b;
++	t -= 2.0;
++	return c/2.0 * (sqrt(1.0 - t*t) + 1.0) + b;	
+ }
+ 
+ float BlurStyler(float t,float b,float c,float d,bool ease)
+ {
+-	if (ease) return EaseInOutCircTimer(t,0,c,d);
++	if (ease) return EaseInOutCircTimer(t,0.0,c,d);
+ 	return t;
+ }
+ 
+@@ -71,11 +71,11 @@ float4 InternalGaussianPrecalculated(float2 p_uv, float2 p_uvStep, int p_radius,
+   texture2d p_image, float2 p_imageTexel,
+   texture2d p_kernel, float2 p_kernelTexel) {
+ 	float4 l_value = image.Sample(pointClampSampler, p_uv)
+-		* kernel.Sample(pointClampSampler, float2(0, 0)).r;
+-	float2 l_uvoffset = float2(0, 0);
++		* kernel.Sample(pointClampSampler, float2(0.0, 0.0)).r;
++	float2 l_uvoffset = float2(0.0, 0.0);
+ 	for (int k = 1; k <= p_radius; k++) {
+ 		l_uvoffset += p_uvStep;
+-		float l_g = kernel.Sample(pointClampSampler, p_kernelTexel * k).r;
++		float l_g = kernel.Sample(pointClampSampler, p_kernelTexel * float(k)).r;
+ 		float4 l_p = image.Sample(pointClampSampler, p_uv + l_uvoffset) * l_g;
+ 		float4 l_n = image.Sample(pointClampSampler, p_uv - l_uvoffset) * l_g;
+ 		l_value += l_p + l_n;
+@@ -92,7 +92,7 @@ float4 mainImage(VertData v_in) : TARGET
+     offsets[3] = float2(0.05,  0.066);
+ 
+ 	// convert input for vector math
+-	float blur_amount = float(blur) /100;
++	float blur_amount = float(blur) /100.0;
+ 	float glow_amount = float(glow_percent) * 0.1;
+ 	float speed = float(pulse_speed_percent) * 0.01;	
+ 	float luminance_floor = float(min_brightness) * 0.01;
+@@ -103,7 +103,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 	bool glitch_on = glitch;
+ 
+ 	//circular easing variable
+-	float t = 1 + sin(elapsed_time * speed);
++	float t = 1.0 + sin(elapsed_time * speed);
+ 	float b = 0.0; //start value
+ 	float c = 2.0; //change value
+ 	float d = 2.0; //duration
+@@ -113,7 +113,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 
+ 	for (int n = 0; n < 4; n++){			
+ 		//blur sample
+-		b = BlurStyler(t,0,c,d,ease);
++		b = BlurStyler(t,0.0,c,d,ease);
+ 		float4 ncolor = image.Sample(textureSampler, v_in.uv + (blur_amount * b) * offsets[n]) ;
+ 
+ 		//test for rand_f color
+@@ -139,9 +139,9 @@ float4 mainImage(VertData v_in) : TARGET
+ 
+ 				// use temp_color as floor, add glow, use highest alpha of blur pixels, then multiply by glow color
+ 				// max is used to simulate addition of vector texture color
+-				temp_color = float4(max(temp_color.rgb, ncolor.rgb * (glow_amount * (b / 2))),  // color effected by glow over time
+-					max(temp_color.a, (glow_amount * (b / 2))))  // alpha affected by glow over time
+-					* (glitch_color * (b / 2)); // glow color affected by glow over time
++				temp_color = float4(max(temp_color.rgb, ncolor.rgb * (glow_amount * (b / 2.0))),  // color effected by glow over time
++					max(temp_color.a, (glow_amount * (b / 2.0))))  // alpha affected by glow over time
++					* (glitch_color * (b / 2.0)); // glow color affected by glow over time
+ 			}
+ 		}
+ 	}
+diff --git a/data/examples/edge_detection.shader b/data/examples/edge_detection.shader
+index 4ac58f9..d6b26c5 100644
+--- a/data/examples/edge_detection.shader
++++ b/data/examples/edge_detection.shader
+@@ -33,26 +33,26 @@ float4 mainImage(VertData v_in) : TARGET
+ {
+ 	float4 c = image.Sample(textureSampler, v_in.uv);
+ 	
+-	 float s = 3;
++	 float s = 3.0;
+      float hstep = uv_pixel_interval.x;
+      float vstep = uv_pixel_interval.y;
+ 	
+ 	float offsetx = (hstep * s) / 2.0;
+ 	float offsety = (vstep * s) / 2.0;
+ 	
+-	float4 lum = float4(0.30, 0.59, 0.11, 1 );
++	float4 lum = float4(0.30, 0.59, 0.11, 1.0 );
+ 	float samples[9];
+ 	
+ 	int index = 0;
+-	for(int i = 0; i < s; i++){
+-		for(int j = 0; j < s; j++){
+-			samples[index] = dot(image.Sample(textureSampler, float2(v_in.uv.x + (i * hstep) - offsetx, v_in.uv.y + (j * vstep) - offsety )), lum);
++	for(int i = 0; float(i) < s; i++){
++		for(int j = 0; float(j) < s; j++){
++			samples[index] = dot(image.Sample(textureSampler, float2(v_in.uv.x + (float(i) * hstep) - offsetx, v_in.uv.y + (float(j) * vstep) - offsety )), lum);
+ 			index++;
+ 		}
+ 	}
+ 	
+-	float vert = samples[2] + samples[8] + (2 * samples[5]) - samples[0] - (2 * samples[3]) - samples[6];
+-	float hori = samples[6] + (2 * samples[7]) + samples[8] - samples[0] - (2 * samples[1]) - samples[2];
++	float vert = samples[2] + samples[8] + (2.0 * samples[5]) - samples[0] - (2.0 * samples[3]) - samples[6];
++	float hori = samples[6] + (2.0 * samples[7]) + samples[8] - samples[0] - (2.0 * samples[1]) - samples[2];
+ 	float4 col;
+ 	
+ 	float o = ((vert * vert) + (hori * hori));
+diff --git a/data/examples/embers.effect b/data/examples/embers.effect
+index 550ec64..631a694 100644
+--- a/data/examples/embers.effect
++++ b/data/examples/embers.effect
+@@ -115,7 +115,7 @@ uniform bool Apply_To_Alpha_Layer = true;
+ #define SIZE_MOD 1.05
+ #define ALPHA_MOD 0.9
+ #define Movement_Direction float2(Movement_Direction_Horizontal, Movement_Direction_Vertical)
+-#define Movement_Speed Movement_Speed_Percent * 0.01
++#define Movement_Speed float(Movement_Speed_Percent) * 0.01
+ #define UV float2(fragCoord.xy / uv_size)
+ 
+ float hash1_2(float2 x)
+@@ -137,8 +137,8 @@ float2 noise2_2(float2 uv)
+     float2 f = smoothstep(0.0, 1.0, fract(uv));
+     
+     float2 uv00 = floor(uv);
+-    float2 uv01 = uv00 + float2(0, 1);
+-    float2 uv10 = uv00 + float2(1, 0);
++    float2 uv01 = uv00 + float2(0.0, 1.0);
++    float2 uv10 = uv00 + float2(1.0, 0.0);
+     float2 uv11 = uv00 + 1.0;
+     float2 v00 = hash2_2(uv00);
+     float2 v01 = hash2_2(uv01);
+@@ -158,8 +158,8 @@ float noise1_2(float2 uv)
+     float2 f = fract(uv);
+     
+     float2 uv00 = floor(uv);
+-    float2 uv01 = uv00 + float2(0, 1);
+-    float2 uv10 = uv00 + float2(1, 0);
++    float2 uv01 = uv00 + float2(0.0, 1.0);
++    float2 uv10 = uv00 + float2(1.0, 0.0);
+     float2 uv11 = uv00 + 1.0;
+     
+     float v00 = hash1_2(uv00);
+@@ -218,7 +218,7 @@ float2 voronoiPointFromRoot(float2 root, float deg)
+ //Voronoi cell point rotation degrees
+ float degFromRootUV(in float2 uv)
+ {
+-    return elapsed_time * Animation_Speed * (hash1_2(uv) - 0.5) * 2.0;
++    return elapsed_time * float(Animation_Speed) * (hash1_2(uv) - 0.5) * 2.0;
+ }
+ 
+ float2 randomAround2_2(in float2 vpoint, in float2 range, in float2 uv)
+@@ -302,7 +302,7 @@ void mainImage(out float4 fragColor, in float2 fragCoord)
+     float vignette = 1.0 - smoothstep(0.4, 1.4, length(uv + float2(0.0, 0.3)));
+        
+     uv *= 1.8;
+-    float alpha = clamp(Alpha_Percentage * .01, 0, 1.0);
++    float alpha = clamp(Alpha_Percentage * .01, 0.0, 1.0);
+     
+     float smokeIntensity = layeredNoise1_2(uv * 10.0 + elapsed_time * 4.0 * Movement_Direction * Movement_Speed, 1.7, 0.7, 6, 0.2);
+     smokeIntensity *= pow(1.0 - smoothstep(-1.0, 1.6, uv.y), 2.0);
+diff --git a/data/examples/emboss.shader b/data/examples/emboss.shader
+index 9bff858..d520f74 100644
+--- a/data/examples/emboss.shader
++++ b/data/examples/emboss.shader
+@@ -6,21 +6,21 @@ uniform bool Apply_To_Alpha_Layer = true;
+ float4 mainImage(VertData v_in) : TARGET
+ {
+ 
+-	float dx = 1 / uv_size.x;
+-	float dy = 1 / uv_size.y;
++	float dx = 1.0 / uv_size.x;
++	float dy = 1.0 / uv_size.y;
+ 
+ 	float4 c0 = image.Sample(textureSampler, v_in.uv);
+ 	if (c0.a > 0.0 || Apply_To_Alpha_Layer == false)
+ 	{
+ 		float4 c1 = image.Sample(textureSampler, v_in.uv + float2(-dx, -dy));
+-		float4 c2 = image.Sample(textureSampler, v_in.uv + float2(0, -dy));
+-		float4 c4 = image.Sample(textureSampler, v_in.uv + float2(-dx, 0));
+-		float4 c6 = image.Sample(textureSampler, v_in.uv + float2(dx, 0));
+-		float4 c8 = image.Sample(textureSampler, v_in.uv + float2(0, dy));
++		float4 c2 = image.Sample(textureSampler, v_in.uv + float2(0.0, -dy));
++		float4 c4 = image.Sample(textureSampler, v_in.uv + float2(-dx, 0.0));
++		float4 c6 = image.Sample(textureSampler, v_in.uv + float2(dx, 0.0));
++		float4 c8 = image.Sample(textureSampler, v_in.uv + float2(0.0, dy));
+ 		float4 c9 = image.Sample(textureSampler, v_in.uv + float2(dx, dy));
+ 
+ 		c0 = (-c1 - c2 - c4 + c6 + c8 + c9);
+-		float c = (c0.r + c0.g + c0.b) / 3 + 0.5;
++		float c = (c0.r + c0.g + c0.b) / 3.0 + 0.5;
+ 		c0 = float4(c,c,c,c);
+ 
+ 		if (Use_Color)
+diff --git a/data/examples/emboss_color.shader b/data/examples/emboss_color.shader
+index da92293..9a25e40 100644
+--- a/data/examples/emboss_color.shader
++++ b/data/examples/emboss_color.shader
+@@ -36,27 +36,27 @@ uniform string notes<
+ 
+ float4 mainImage(VertData v_in) : TARGET
+ {
+-	float radiusSteps = clamp(Radius_Steps, 0, 20);
+-	float angleSteps = clamp(Angle_Steps, 1, 20);
++	float radiusSteps = float(clamp(Radius_Steps, 0, 20));
++	float angleSteps = float(clamp(Angle_Steps, 1, 20));
+ 	float PI = 3.1415926535897932384626433832795;//acos(-1);
+ 	int totalSteps = int(radiusSteps * angleSteps);
+-	float minRadius = (1 * uv_pixel_interval.y);
+-	float maxRadius = (6 * uv_pixel_interval.y);
++	float minRadius = (1.0 * uv_pixel_interval.y);
++	float maxRadius = (6.0 * uv_pixel_interval.y);
+ 
+-	float angleDelta = ((2 * PI) / angleSteps);
++	float angleDelta = ((2.0 * PI) / angleSteps);
+ 	float radiusDelta = ((maxRadius - minRadius) / radiusSteps);
+ 	float embossAngle = 0.25 * PI;
+ 
+ 	float4 c0 = image.Sample(textureSampler, v_in.uv);
+ 	float4 origColor = c0;
+-	float4 accumulatedColor = float4(0,0,0,0);
++	float4 accumulatedColor = float4(0.0,0.0,0.0,0.0);
+ 
+ 	if (c0.a > 0.0 || Apply_To_Alpha_Layer == false)
+ 	{
+-		for (int radiusStep = 0; radiusStep < radiusSteps; radiusStep++) {
+-			float radius = minRadius + radiusStep * radiusDelta;
++		for (int radiusStep = 0; float(radiusStep) < radiusSteps; radiusStep++) {
++			float radius = minRadius + float(radiusStep) * radiusDelta;
+ 
+-			for (float angle = 0; angle < (2 * PI); angle += angleDelta) {
++			for (float angle = 0.0; angle < (2.0 * PI); angle += angleDelta) {
+ 				float2 currentCoord;
+ 
+ 				float xDiff = radius * cos(angle);
+@@ -65,14 +65,14 @@ float4 mainImage(VertData v_in) : TARGET
+ 				currentCoord = v_in.uv + float2(xDiff, yDiff);
+ 				float4 currentColor = image.Sample(textureSampler, currentCoord);
+ 				float4 colorDiff = abs(c0 - currentColor);
+-				float currentFraction = ((radiusSteps + 1 - radiusStep)) / (radiusSteps + 1);
+-				accumulatedColor += currentFraction * colorDiff / totalSteps * sign(angle - PI);;
++				float currentFraction = ((radiusSteps + 1.0 - float(radiusStep))) / (radiusSteps + 1.0);
++				accumulatedColor += currentFraction * colorDiff / float(totalSteps) * sign(angle - PI);;
+ 
+ 			}
+ 		}
+ 		accumulatedColor *= ampFactor;
+ 
+-		c0 = lerp(c0 + accumulatedColor, c0 - accumulatedColor, (Up_Down_Percent * 0.01));
++		c0 = lerp(c0 + accumulatedColor, c0 - accumulatedColor, (float(Up_Down_Percent) * 0.01));
+ 	}
+ 	//return c0 + accumulatedColor; // down;
+ 	//return c0 - accumulatedColor; // up
+diff --git a/data/examples/fire-3.effect b/data/examples/fire-3.effect
+index 3707186..12cf658 100644
+--- a/data/examples/fire-3.effect
++++ b/data/examples/fire-3.effect
+@@ -110,7 +110,7 @@ int2 iMouse()
+ }
+ 
+ 
+-float mod(float x, float y)
++float sf_mod(float x, float y)
+ {
+ 	return x - y * floor(x / y);
+ }
+@@ -312,7 +312,7 @@ float4 mainImage(VertData v_in) : TARGET
+     float2 UV = (1.0 - v_in.uv) * uv_scale;
+     if (Invert)
+         UV = v_in.uv * uv_scale;
+-    float alpha = saturate(Alpha_Percentage * .01);
++    float alpha = saturate(float(Alpha_Percentage) * .01);
+     float flame_size = clamp(Flame_Size * .01, 0.0, 4.0);
+     
+     vec2 resolution = (.25 * uv_scale * UV.xy) + (0.75 * uv_scale);
+@@ -321,10 +321,10 @@ float4 mainImage(VertData v_in) : TARGET
+         resolution = (2.0 * (UV.xy)) / 1.0; //iResolution.xy;
+        
+     }
+-    resolution.x = mul(resolution.x, 1 / 1);
+-    float time = iTime * (Speed * 0.01);
++    resolution.x = mul(resolution.x, 1.0 / 1.0);
++    float time = iTime * (float(Speed) * 0.01);
+ 	//vec2 drag = iMouse().xy;
+-	vec2 offset = iMouse().xy;
++	vec2 offset = vec2(iMouse().xy);
+ 	//
+     float xpart = UV.x / resolution.x;
+     float ypart = UV.y / resolution.y;
+@@ -333,14 +333,14 @@ float4 mainImage(VertData v_in) : TARGET
+     float ypartClip = UV.y / ( flame_size * 75.0);
+     float ypartClippedFalloff = clamp(2.0 - ypartClip, 0.0, 1.0);
+     float ypartClipped = min(ypartClip, 1.0);
+-    float ypartClippedn = (1 - ypartClipped);
++    float ypartClippedn = (1.0 - ypartClipped);
+ 	//
+     float xfuel = pow(1.0 - abs(2.0 * xpart - 1.0), 0.5); //pow(1.0-abs(2.0*xpart-1.0),0.5);
+ 	//
+-    float timeSpeed = 0.5 * (Speed * 0.01);
++    float timeSpeed = 0.5 * (float(Speed) * 0.01);
+     float realTime = -1.0 * timeSpeed * time;
+ 	//
+-	vec2 coordScaled = -1 * Flame_Tongue_Size * UV - 0.1 * offset;
++	vec2 coordScaled = -1.0 * Flame_Tongue_Size * UV - 0.1 * offset;
+ 	vec3 position = vec3(coordScaled, 0.0); //  +vec3(1223.0, 6434.0, 8425.0);
+ 	vec3 flow = vec3(4.1 * (0.5 - xpart) * pow(ypartClippedn, 4.0), -2.0 * xfuel * pow(ypartClippedn, 64.0), 0.0);
+ 	vec3 timing = realTime * vec3(0.0, -1.7, 1.1) + flow;
+@@ -367,7 +367,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 	vec2 sparkCoord = UV *uv_size - vec2(2.0 * offset.x, 190.0 * sin(realTime));
+     sparkCoord -= 30.0 * noiseStackUV(0.01 * vec3(sparkCoord, 15.0 * time), 1, 0.4, 0.1);
+     sparkCoord += 100.0 * flow.xy;
+-    if (mod(sparkCoord.y / sparkGridSize, 2.0) < 1.0)
++    if (sf_mod(sparkCoord.y / sparkGridSize, 2.0) < 1.0)
+         sparkCoord.x += 0.5 * sparkGridSize;
+ 	vec2 sparkGridIndex = vec2(floor(sparkCoord / sparkGridSize));
+     float sparkRandom = prng( sparkGridIndex);
+diff --git a/data/examples/fire.shader b/data/examples/fire.shader
+index 2fd8959..7b21dff 100644
+--- a/data/examples/fire.shader
++++ b/data/examples/fire.shader
+@@ -127,17 +127,17 @@ float fbm(vec2 n)
+ float4 mainImage(VertData v_in) : TARGET
+ {
+     float2 iResolution = uv_scale;
+-    float flame_size = clamp(Flame_Size * .01,-5,5);
++    float flame_size = clamp(float(Flame_Size) * .01,-5.0,5.0);
+ 
+     // inverting direction is logically inverted to allow the bottom up to be normal
+     float fire_base = (v_in.uv.y / iResolution.y);
+-    float2 fire_pix = v_in.uv.xy + float2(flame_size -1,0);
+-    float direction = -1.0 * clamp(Speed*.01,-5,5);        
++    float2 fire_pix = v_in.uv.xy + float2(flame_size -1.0,0.0);
++    float direction = -1.0 * clamp(float(Speed)*.01,-5.0,5.0);        
+     if (!Invert)
+     {
+         direction *= -1.0;
+-        fire_base = 1 - fire_base;
+-        fire_pix = 1 - fire_pix;
++        fire_base = 1.0 - fire_base;
++        fire_pix = 1.0 - fire_pix;
+     }    
+     float iTime = direction * elapsed_time;
+     
+@@ -148,9 +148,9 @@ float4 mainImage(VertData v_in) : TARGET
+     const vec3 c5 = vec3(0.1, 0.1, 0.1);
+     const vec3 c6 = vec3(0.9, 0.9, 0.9);
+ 
+-    vec2 speed = vec2(1.2, 0.1) * clamp(Speed*.01,-5,5);
+-    float shift = 1.327 * (1/flame_size) - sin(iTime * 2.0) / 2.4;
+-    float alpha = saturate(Alpha_Percentage * .01);
++    vec2 speed = vec2(1.2, 0.1) * clamp(float(Speed)*.01,-5.0,5.0);
++    float shift = 1.327 * (1.0/flame_size) - sin(iTime * 2.0) / 2.4;
++    float alpha = saturate(float(Alpha_Percentage) * .01);
+     
+     //change the constant term for all kinds of cool distance versions,
+     //make plus/minus to switch between 
+@@ -159,7 +159,7 @@ float4 mainImage(VertData v_in) : TARGET
+     
+     vec2 p = fire_pix * dist / iResolution.xx;
+     p.x -= iTime / 1.1;
+-    float3 black = float3(0,0,0);
++    float3 black = float3(0.0,0.0,0.0);
+     vec3 fire;
+ 
+     if (Fire_Type == 1)
+diff --git a/data/examples/fireworks.shader b/data/examples/fireworks.shader
+index e4b7d3a..921b44a 100644
+--- a/data/examples/fireworks.shader
++++ b/data/examples/fireworks.shader
+@@ -86,7 +86,7 @@ float shaft(float2 uv, float2 p, float w, float h, float t) {
+ }
+ 
+ float3 base(float2 uv) {
+-	return 0.5 + 0.5 * cos(elapsed_time + uv.xyx + float3(0, 2, 4));   
++	return 0.5 + 0.5 * cos(elapsed_time + uv.xyx + float3(0.0, 2.0, 4.0));   
+ }
+ 
+ float back(float2 uv, float2 p, float t) {
+@@ -101,7 +101,7 @@ float stars(float2 uv) {
+     return smoothstep(0.001, 0.0, r);
+ }
+ 
+-float mod(float x, float y)
++float sf_mod(float x, float y)
+ {
+ 	return x - y * floor(x / y);
+ }
+@@ -109,7 +109,7 @@ float mod(float x, float y)
+ float4 mainImage( VertData v_in ) : TARGET
+ {
+     float2 uv = v_in.uv - float2(0.5,0.5);
+-    uv.y = uv.y * -1;
++    uv.y = uv.y * -1.0;
+     float t = elapsed_time / 10.0;
+     float scale = 10.0;
+     uv *= scale;
+@@ -138,7 +138,7 @@ float4 mainImage( VertData v_in ) : TARGET
+     uv += trans2;
+     
+     for(float i = 0.0; i < 1.0; i += 1.0 / 8.0) {
+-        float ti = mod(t * 9.0 - i * 5.0, 4.0);
++        float ti = sf_mod(t * 9.0 - i * 5.0, 4.0);
+         float scale = mix(2.0, 0.3, ti / 4.0);
+         float2 uvs = uv * scale;
+         float rand = N11(i);
+diff --git a/data/examples/fireworks2.shader b/data/examples/fireworks2.shader
+index f398488..166f090 100644
+--- a/data/examples/fireworks2.shader
++++ b/data/examples/fireworks2.shader
+@@ -77,7 +77,7 @@ float4 drawParticles(float2 pos, float3 particolor, float time, float2 cpos, flo
+         float fade=(i/128.0)*time;
+         float2 particpos = cpos + time*pp*d;
+         pp = mul(rr,pp);
+-        col.rgb = mix(particolor/fade, col, smoothstep(0.0, 0.0001, distance2(particpos, pos)));
++        col.rgb = mix(particolor/fade, col.rgb, smoothstep(0.0, 0.0001, distance2(particpos, pos)));
+     }
+     col.rgb*=smoothstep(0.0,1.0,(timelength-time)/timelength);
+ 	col.a = col.r+col.g+col.b;
+diff --git a/data/examples/gaussian-blur-advanced.shader b/data/examples/gaussian-blur-advanced.shader
+index 153bad5..45b5fb7 100644
+--- a/data/examples/gaussian-blur-advanced.shader
++++ b/data/examples/gaussian-blur-advanced.shader
+@@ -94,6 +94,6 @@ float4 mainImage(VertData v_in) : TARGET
+     if(samples > 0.0)
+         c /= samples;
+ 
+-    c.a = transparent / count; 
++    c.a = transparent / float(count); 
+     return c;
+ }
+\ No newline at end of file
+diff --git a/data/examples/gaussian-blur-simple.shader b/data/examples/gaussian-blur-simple.shader
+index 49138b4..307169d 100644
+--- a/data/examples/gaussian-blur-simple.shader
++++ b/data/examples/gaussian-blur-simple.shader
+@@ -87,6 +87,6 @@ float4 mainImage(VertData v_in) : TARGET
+     if(samples > 0.0)
+         c /= samples;
+ 
+-    c.a = transparent / count; 
++    c.a = transparent / float(count); 
+     return c;
+ }
+\ No newline at end of file
+diff --git a/data/examples/gaussian-example.effect b/data/examples/gaussian-example.effect
+index 36d61ef..4614277 100644
+--- a/data/examples/gaussian-example.effect
++++ b/data/examples/gaussian-example.effect
+@@ -53,14 +53,14 @@ struct VertData {
+ };
+ 
+ struct ColorData {
+-	float4 initial_color : SV_TARGET0;
+-	float4 before_color: SV_TARGET1;
+-	float4 after_color : SV_TARGET2;
++	float4 initial_color : TARGET;
++	float4 before_color: TARGET;
++	float4 after_color : TARGET;
+ };
+ 
+ uniform float4 text_color;
+ uniform float max_distance;
+-uniform float exp;
++uniform float exp_val;
+ 
+ #define PI 3.141592653589793238462643383279502884197169399375105820974
+ 
+@@ -96,17 +96,17 @@ float4 gaussian(VertData v_in, float angle)
+ 	return ret + px_away + px_2_away;
+ }
+ 
+-ColorData setColorData(VertData v_in): SV_TARGET0
++float4 setColorData(VertData v_in): TARGET
+ {
+ 	//string RenderTarget0 = "initial_image";
+ 	ColorData cd;// = (ColorData)0;
+ 	cd.initial_color = image.Sample(textureSampler, v_in.uv);
+ 	cd.before_color = float4(0.0,0.0,1.0,1.0);
+ 	cd.after_color = float4(1.0,0.0,0.0,1.0);
+-	return cd;
++	return cd.initial_color;
+ }
+ 
+-float4 blurImageH(VertData v_in) : SV_TARGET1
++float4 blurImageH(VertData v_in) : TARGET
+ {
+ 	//string RenderTarget1 = "before_image";	
+ 	//ColorData cd = (ColorData)0;
+@@ -115,7 +115,7 @@ float4 blurImageH(VertData v_in) : SV_TARGET1
+ 	return float4(0.0,0.0,1.0,1.0);
+ }
+ 
+-float4 blurImageV(VertData v_in) : SV_TARGET2
++float4 blurImageV(VertData v_in) : TARGET
+ {
+ 	//string RenderTarget2 = "after_image";
+ 	//ColorData cd = (ColorData)0;
+@@ -123,7 +123,7 @@ float4 blurImageV(VertData v_in) : SV_TARGET2
+ 	return float4(1.0,0.0,0.0,1.0);
+ }
+ 
+-float4 mainImage(VertData v_in) : SV_TARGET0
++float4 mainImage(VertData v_in) : TARGET
+ {	
+ 	float4 color;
+ 	ColorData cd;// = (ColorData)0;
+@@ -132,7 +132,7 @@ float4 mainImage(VertData v_in) : SV_TARGET0
+ 	//cd.before_color = before_image.Sample(before_sampler, v_in.uv);
+ 	cd.after_color = after_image.Sample(before_sampler, v_in.uv);
+ 	
+-	if (max_distance <= 5) {
++	if (max_distance <= 5.0) {
+ 		color = cd.before_color;
+ 	}
+ 	else {
+@@ -142,10 +142,10 @@ float4 mainImage(VertData v_in) : SV_TARGET0
+ 	float4 gray = grayscale(color);
+ 	float4 gray_text = grayscale(text_color);
+ 	float d = distance(gray.rgb, gray_text.rgb);
+-	if (d <= dot(max_distance, uv_pixel_interval.x * max_distance)){
+-		float d_c = pow(d*2, exp) / pow(2, exp);
+-		d_c = sin(d_c * PI / 2);
+-		d = pow(1.0 - sin(d * PI/4), exp);
++	if (d <= (max_distance * uv_pixel_interval.x * max_distance)){
++		float d_c = pow(d*2.0, exp_val) / pow(2.0, exp_val);
++		d_c = sin(d_c * PI / 2.0);
++		d = pow(1.0 - sin(d * PI/4.0), exp_val);
+ 
+ 		color.rgb = float3(d,d,d);
+ 	}
+diff --git a/data/examples/gb-camera.shader b/data/examples/gb-camera.shader
+index fb8facb..6c4f3d1 100644
+--- a/data/examples/gb-camera.shader
++++ b/data/examples/gb-camera.shader
+@@ -111,7 +111,7 @@ float3 dither8x8(float2 coord, float3 color, float2 pixelSize) {
+ #else
+         };
+ #endif
+-        bayer = (bayer8[index]-31.0)/32.0;
++        bayer = (float(bayer8[index])-31.0)/32.0;
+     } else {
+ #ifdef OPENGL
+         const int[64] bayer8 = int[64](
+@@ -131,7 +131,7 @@ float3 dither8x8(float2 coord, float3 color, float2 pixelSize) {
+ #else
+         };
+ #endif
+-        bayer = (bayer8[index]-31.0)/32.0;
++        bayer = (float(bayer8[index])-31.0)/32.0;
+     }
+     float3 bayerColor = (color + float3(bayer,bayer,bayer) * (dither_factor / 8.0));
+     // limits it to the selected palette
+diff --git a/data/examples/glass.shader b/data/examples/glass.shader
+index 47da79b..932bc2d 100644
+--- a/data/examples/glass.shader
++++ b/data/examples/glass.shader
+@@ -50,7 +50,7 @@ uniform string notes<
+     string widget_type = "info";
+ > = "xSize, ySize are for distortion. Offset Amount and Reflection Offset change glass properties. Alpha is Opacity of overlay.";
+ 
+-float mod(float a, float b){
++float sf_mod(float a, float b){
+ 	float d = a / b;
+ 	return (d-floor(d))*b;
+ }
+@@ -59,11 +59,11 @@ float4 mainImage(VertData v_in) : TARGET
+ {
+ 	
+ 
+-	int xSubPixel = int(mod((v_in.uv.x * uv_size.x) , float(clamp(xSize,1,100))));
+-	int ySubPixel = int(mod((v_in.uv.y * uv_size.y) , float(clamp(ySize,1,100))));
+-	float2 offsets = float2(Offset_Amount * xSubPixel / uv_size.x, Offset_Amount * ySubPixel / uv_size.y);
++	int xSubPixel = int(sf_mod((v_in.uv.x * uv_size.x) , float(clamp(xSize,1,100))));
++	int ySubPixel = int(sf_mod((v_in.uv.y * uv_size.y) , float(clamp(ySize,1,100))));
++	float2 offsets = float2(Offset_Amount * float(xSubPixel) / uv_size.x, Offset_Amount * float(ySubPixel) / uv_size.y);
+ 	float2 uv = v_in.uv + offsets;
+-	float2 uv2 = float2(uv.x + (Reflection_Offset / uv_size.x),uv.y + (Reflection_Offset / uv_size.y));
++	float2 uv2 = float2(uv.x + (float(Reflection_Offset) / uv_size.x),uv.y + (float(Reflection_Offset) / uv_size.y));
+ 
+ 	float4 rgba = image.Sample(textureSampler, v_in.uv);
+ 	float4 rgba_output = float4(rgba.rgb * Border_Color.rgb, rgba.a);
+diff --git a/data/examples/glitch_analog.effect b/data/examples/glitch_analog.effect
+index 83a242b..d60c592 100644
+--- a/data/examples/glitch_analog.effect
++++ b/data/examples/glitch_analog.effect
+@@ -109,23 +109,23 @@ float nrand(float x, float y)
+ 
+ float4 mainImage(VertData v_in) : TARGET
+ {
+-    float speed = clamp(pulse_speed_percent * 0.01, -10.0, 10);
+-    float alpha = clamp(alpha_percent * 0.01, 0.0, 1.0);
+-	float scan_line_jitter_threshold = scan_line_jitter_threshold_percent * 0.01;
++    float speed = clamp(float(pulse_speed_percent) * 0.01, -10.0, 10.0);
++    float alpha = clamp(float(alpha_percent) * 0.01, 0.0, 1.0);
++	float scan_line_jitter_threshold = float(scan_line_jitter_threshold_percent) * 0.01;
+ 	float u = v_in.uv.x;
+ 	float v = v_in.uv.y;
+-	float t = sin(elapsed_time * speed) * 2 - 1;
++	float t = sin(elapsed_time * speed) * 2.0 - 1.0;
+ 	float4 rgba = image.Sample(textureSampler, v_in.uv);
+ 
+ 	// Scan line jitter
+-	float jitter = nrand(v, t) * 2 - 1;
++	float jitter = nrand(v, t) * 2.0 - 1.0;
+ 	jitter *= step(scan_line_jitter_threshold, abs(jitter)) * scan_line_jitter_displacement;
+ 
+ 	// Vertical jump
+ 	float jump = lerp(v, frac(v +  (t * vertical_speed)), vertical_jump_amount);
+ 
+ 	// Horizontal shake
+-	float shake = ((t * (u + rand_f)/2) - 0.5) * horizontal_shake;
++	float shake = ((t * (u + rand_f)/2.0) - 0.5) * horizontal_shake;
+ 
+ 	//// Color drift
+ 	float drift = sin(jump + color_drift_speed) * color_drift_amount;
+@@ -135,9 +135,9 @@ float4 mainImage(VertData v_in) : TARGET
+ 	
+ 	if(rotate_colors)
+ 	{
+-		src1.x = lerp(src1.x, rgba.x, clamp(1 - sin(elapsed_time * speed),0.0,0.5));
++		src1.x = lerp(src1.x, rgba.x, clamp(1.0 - sin(elapsed_time * speed),0.0,0.5));
+ 		src2.x = lerp(src2.x, rgba.y, clamp(sin(elapsed_time * speed),0.0,0.5));
+-		src1.y = lerp(src1.y, rgba.z, clamp(1 - sin(elapsed_time * speed),0.0,0.5));
++		src1.y = lerp(src1.y, rgba.z, clamp(1.0 - sin(elapsed_time * speed),0.0,0.5));
+ 		
+ 	}
+ 	
+diff --git a/data/examples/glitch_analog.shader b/data/examples/glitch_analog.shader
+index 2e6842c..4daf965 100644
+--- a/data/examples/glitch_analog.shader
++++ b/data/examples/glitch_analog.shader
+@@ -82,23 +82,23 @@ float nrand(float x, float y)
+ 
+ float4 mainImage(VertData v_in) : TARGET
+ {
+-	float speed = pulse_speed_percent * 0.01;	
+-	float alpha = alpha_percent * 0.01;
+-	float scan_line_jitter_threshold = scan_line_jitter_threshold_percent * 0.01;
++	float speed = float(pulse_speed_percent) * 0.01;	
++	float alpha = float(alpha_percent) * 0.01;
++	float scan_line_jitter_threshold = float(scan_line_jitter_threshold_percent) * 0.01;
+ 	float u = v_in.uv.x;
+ 	float v = v_in.uv.y;
+-	float t = sin(elapsed_time * speed) * 2 - 1;
++	float t = sin(elapsed_time * speed) * 2.0 - 1.0;
+ 	float4 rgba = image.Sample(textureSampler, v_in.uv);
+ 
+ 	// Scan line jitter
+-	float jitter = nrand(v, t) * 2 - 1;
++	float jitter = nrand(v, t) * 2.0 - 1.0;
+ 	jitter *= step(scan_line_jitter_threshold, abs(jitter)) * scan_line_jitter_displacement;
+ 
+ 	// Vertical jump
+ 	float jump = lerp(v, frac(v +  (t * vertical_speed)), vertical_jump_amount);
+ 
+ 	// Horizontal shake
+-	float shake = ((t * (u + rand_f)/2) - 0.5) * horizontal_shake;
++	float shake = ((t * (u + rand_f)/2.0) - 0.5) * horizontal_shake;
+ 
+ 	//// Color drift
+ 	float drift = sin(jump + color_drift_speed) * color_drift_amount;
+@@ -109,15 +109,15 @@ float4 mainImage(VertData v_in) : TARGET
+ 	if(rotate_colors)
+ 	{
+ 		// get general time number between 0 and 4
+-		float tx = (t + 1) * 2;
++		float tx = (t + 1.0) * 2.0;
+ 		// 3 steps  c1->c2, c2->c3, c3->c1
+ 		//when between 0 - 1 only c1 rises then falls
+ 		//(min(tx, 2.0) * 0.5)  range between 0-2 converted to 0-1-0
+ 		src1.x = lerp(src1.x, rgba.x, clamp((min(tx, 2.0) * 0.5),0.0,0.5));
+ 		//((min(max(1.0, tx),3.0) - 1) * 0.5)   range between 1-3 converted to 0-1-0
+-		src2.x = lerp(src2.x, rgba.y, clamp(((min(max(1.0, tx),3.0) - 1) * 0.5),0.0,0.5));
++		src2.x = lerp(src2.x, rgba.y, clamp(((min(max(1.0, tx),3.0) - 1.0) * 0.5),0.0,0.5));
+ 		//((min(2.0, tx) -2) * 0.5)  range between 2 and 4  converted to 0-1-0
+-		src1.y = lerp(src1.y, rgba.z, clamp(((min(2.0, tx) -2) * 0.5),0.0,0.5));
++		src1.y = lerp(src1.y, rgba.z, clamp(((min(2.0, tx) -2.0) * 0.5),0.0,0.5));
+ 		
+ 	}
+ 
+diff --git a/data/examples/glow.shader b/data/examples/glow.shader
+index 713b62c..a628ec1 100644
+--- a/data/examples/glow.shader
++++ b/data/examples/glow.shader
+@@ -79,7 +79,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 
+ 		// simple glow calc
+ 		for (int n = 0; n < 4; n++) {
+-			b = BlurStyler(t, 0, c, d, ease);
++			b = BlurStyler(t, 0.0, c, d, ease);
+ 			float4 ncolor = image.Sample(textureSampler, v_in.uv + (blur_amount * b) * offsets[n]);
+ 			float intensity = ncolor.r * 0.299 + ncolor.g * 0.587 + ncolor.b * 0.114;
+ 			if ((intensity >= luminance_floor) && (intensity <= luminance_ceiling))
+diff --git a/data/examples/gradient.shader b/data/examples/gradient.shader
+index 626adcc..8b77e79 100644
+--- a/data/examples/gradient.shader
++++ b/data/examples/gradient.shader
+@@ -65,15 +65,15 @@ uniform string notes<
+ > = "gradient center items will change the center location. Pulse Speed greater than 0 will animate. Easing seem to be too fast.";
+ 
+ float EaseInOutCircTimer(float t, float b, float c, float d) {
+-	t /= d / 2;
+-	if (t < 1) return -c / 2 * (sqrt(1 - t * t) - 1) + b;
+-	t -= 2;
+-	return c / 2 * (sqrt(1 - t * t) + 1) + b;
++	t /= d / 2.0;
++	if (t < 1.0) return -c / 2.0 * (sqrt(1.0 - t * t) - 1.0) + b;
++	t -= 2.0;
++	return c / 2.0 * (sqrt(1.0 - t * t) + 1.0) + b;
+ }
+ 
+ float BlurStyler(float t, float b, float c, float d, bool ease)
+ {
+-	if (ease) return EaseInOutCircTimer(t, 0, c, d);
++	if (ease) return EaseInOutCircTimer(t, 0.0, c, d);
+ 	return t;
+ }
+ 
+@@ -91,7 +91,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 	float alpha = float(alpha_percent) * 0.01;
+ 	
+ 	//circular easing variable
+-	float t = sin(elapsed_time * speed) * 2 - 1;
++	float t = sin(elapsed_time * speed) * 2.0 - 1.0;
+ 	float b = 0.0; //start value
+ 	float c = 2.0; //change value
+ 	float d = 2.0; //duration
+@@ -99,12 +99,12 @@ float4 mainImage(VertData v_in) : TARGET
+ 	float2 gradient_center = float2(float(gradient_center_width_percentage) * 0.01,float(gradient_center_height_percentage) * 0.01);
+ 	float4 color = image.Sample(textureSampler, v_in.uv);
+ 	float luminance = color.a * 0.299 + color.g * 0.587 + color.b * 0.114;
+-	float4 gray = float4(luminance,luminance,luminance, 1);
++	float4 gray = float4(luminance,luminance,luminance, 1.0);
+ 
+ 	// skip if (alpha is zero and only apply to alpha layer is true) 
+ 	if (!(color.a <= 0.0 && Apply_To_Alpha_Layer == true))
+ 	{
+-		b = BlurStyler(t, 0, c, d, ease);
++		b = BlurStyler(t, 0.0, c, d, ease);
+ 
+ 		const int no_colors = 3;
+ 		float4 s_color = start_color;
+@@ -114,36 +114,36 @@ float4 mainImage(VertData v_in) : TARGET
+ 		if (rotate_colors)
+ 		{
+ 			// get general time number between 0 and 4
+-			float tx = (b + 1) * 2;
++			float tx = (b + 1.0) * 2.0;
+ 			// 3 steps  c1->c2, c2->c3, c3->c1
+ 			//when between 0 - 1 only c1 rises then falls
+ 
+ 			if (tx <= 2.0)
+ 			{
+-				s_color = lerp(start_color, middle_color, clamp((min(tx, 2.0) * 0.5) * 2, 0.0, 1.0));
+-				m_color = lerp(middle_color, end_color, clamp((min(tx, 2.0) * 0.5) * 2, 0.0, 1.0));
+-				e_color = lerp(end_color, start_color, clamp((min(tx, 2.0) * 0.5) * 2, 0.0, 1.0));
++				s_color = lerp(start_color, middle_color, clamp((min(tx, 2.0) * 0.5) * 2.0, 0.0, 1.0));
++				m_color = lerp(middle_color, end_color, clamp((min(tx, 2.0) * 0.5) * 2.0, 0.0, 1.0));
++				e_color = lerp(end_color, start_color, clamp((min(tx, 2.0) * 0.5) * 2.0, 0.0, 1.0));
+ 			}
+ 
+ 			if ((tx >= 1.0) && (tx <= 3.0))
+ 			{
+-				s_color = lerp(middle_color, end_color, clamp(((min(max(1.0, tx), 3.0) - 1) * 0.5) * 2, 0.0, 1.0));
+-				m_color = lerp(end_color, start_color, clamp(((min(max(1.0, tx), 3.0) - 1) * 0.5) * 2, 0.0, 1.0));
+-				e_color = lerp(start_color, middle_color, clamp(((min(max(1.0, tx), 3.0) - 1) * 0.5) * 2, 0.0, 1.0));
++				s_color = lerp(middle_color, end_color, clamp(((min(max(1.0, tx), 3.0) - 1.0) * 0.5) * 2.0, 0.0, 1.0));
++				m_color = lerp(end_color, start_color, clamp(((min(max(1.0, tx), 3.0) - 1.0) * 0.5) * 2.0, 0.0, 1.0));
++				e_color = lerp(start_color, middle_color, clamp(((min(max(1.0, tx), 3.0) - 1.0) * 0.5) * 2.0, 0.0, 1.0));
+ 			}
+ 
+ 			if (tx >= 2.0)
+ 			{
+-				s_color = lerp(end_color, start_color, clamp(((min(2.0, tx) - 2) * 0.5) * 2, 0.0, 1.0));
+-				m_color = lerp(start_color, middle_color, clamp(((min(2.0, tx) - 2) * 0.5) * 2, 0.0, 1.0));
+-				e_color = lerp(middle_color, end_color, clamp(((min(2.0, tx) - 2) * 0.5) * 2, 0.0, 1.0));
++				s_color = lerp(end_color, start_color, clamp(((min(2.0, tx) - 2.0) * 0.5) * 2.0, 0.0, 1.0));
++				m_color = lerp(start_color, middle_color, clamp(((min(2.0, tx) - 2.0) * 0.5) * 2.0, 0.0, 1.0));
++				e_color = lerp(middle_color, end_color, clamp(((min(2.0, tx) - 2.0) * 0.5) * 2.0, 0.0, 1.0));
+ 			}
+ 
+-			if (tx < 0)
++			if (tx < 0.0)
+ 			{
+-				s_color = lerp(end_color, start_color, clamp(abs(max(1.0, tx)) * 2, 0.0, 1.0));
+-				m_color = lerp(start_color, middle_color, clamp(abs(max(1.0, tx)) * 2, 0.0, 1.0));
+-				e_color = lerp(middle_color, end_color, clamp(abs(max(1.0, tx)) * 2, 0.0, 1.0));
++				s_color = lerp(end_color, start_color, clamp(abs(max(1.0, tx)) * 2.0, 0.0, 1.0));
++				m_color = lerp(start_color, middle_color, clamp(abs(max(1.0, tx)) * 2.0, 0.0, 1.0));
++				e_color = lerp(middle_color, end_color, clamp(abs(max(1.0, tx)) * 2.0, 0.0, 1.0));
+ 			}
+ 		}
+ 
+@@ -156,9 +156,9 @@ float4 mainImage(VertData v_in) : TARGET
+ 		step[1] = middle_step;
+ 		step[2] = end_step;
+ 
+-		float redness = max(min(color.r - color.g, color.r - color.b) / color.r, 0);
+-		float greenness = max(min(color.g - color.r, color.g - color.b) / color.g, 0);
+-		float blueness = max(min(color.b - color.r, color.b - color.g) / color.b, 0);
++		float redness = max(min(color.r - color.g, color.r - color.b) / color.r, 0.0);
++		float greenness = max(min(color.g - color.r, color.g - color.b) / color.g, 0.0);
++		float blueness = max(min(color.b - color.r, color.b - color.g) / color.b, 0.0);
+ 
+ 		float dist = distance(v_in.uv, gradient_center);
+ 		if (horizontal && (vertical == false))
+diff --git a/data/examples/hard_blink.shader b/data/examples/hard_blink.shader
+index 5ce199c..ad5a31b 100644
+--- a/data/examples/hard_blink.shader
++++ b/data/examples/hard_blink.shader
+@@ -22,7 +22,7 @@ float4 mainImage(VertData v_in) : TARGET
+ {
+     float4 color = image.Sample(textureSampler, v_in.uv);
+     float m = timeon + timeoff;
+-    float t = elapsed_time % m;
++    float t = fmod(elapsed_time, m);
+     if (t < timeon) {
+         return color;
+     } else {
+diff --git a/data/examples/hexagon.shader b/data/examples/hexagon.shader
+index f13cdf8..60cc099 100644
+--- a/data/examples/hexagon.shader
++++ b/data/examples/hexagon.shader
+@@ -66,7 +66,7 @@ uniform string notes<
+     string widget_type = "info";
+ >= "Tiles:equilateral: around 12.33,nonequilateral: square rootable number. Distort of 1 is normal.";
+ 
+-float mod(float x, float y)
++float sf_mod(float x, float y)
+ {
+     return x - y * floor(x/y);
+ }
+@@ -78,15 +78,15 @@ float2 mod2(float2 x, float2 y)
+ 
+ // 0 on edges, 1 in non_edge
+ float hex(float2 p) {
+-	float xyratio = 1;
++	float xyratio = 1.0;
+ 	if (Equilateral)
+ 		xyratio = uv_size.x /uv_size.y;
+ 
+ 	// calc p 
+ 	p.x = mul(p.x,xyratio);
+-	p.y += mod(floor(p.x) , 2.0)*0.5;
++	p.y += sf_mod(floor(p.x) , 2.0)*0.5;
+ 	p = abs((mod2(p , float2(1.0, 1.0)) - 0.5));
+-	return abs(max(p.x*1.5 + p.y, p.y*2.0) -1);
++	return abs(max(p.x*1.5 + p.y, p.y*2.0) - 1.0);
+ }
+ 
+ float4 mainImage(VertData v_in) : TARGET
+@@ -94,14 +94,14 @@ float4 mainImage(VertData v_in) : TARGET
+ 	float4 rgba 		= image.Sample(textureSampler, v_in.uv * uv_scale + uv_offset);
+ 	float alpha 		= float(Alpha_Percent) * 0.01;	
+ 	float quantity 		= sqrt(clamp(Quantity, 0.0, 100.0));
+-	float border_width	= clamp(float(Border_Width - 15), -15, 100) * 0.01;
++	float border_width	= clamp(float(Border_Width - 15), -15.0, 100.0) * 0.01;
+ 	float speed 		= float(Speed_Percent) * 0.01;
+-	float time 		= (1 + sin(elapsed_time * speed))*0.5;
++	float time 		= (1.0 + sin(elapsed_time * speed))*0.5;
+ 	if (Zoom_Animate)
+ 		quantity 	*= time;
+ 
+ 	// create a (pos)ition reference, hex radius and smoothstep out the non_edge
+-	float2 pos 		= float2(v_in.uv.x * max(0,Distort_X), (1 - v_in.uv.y) * max(0,Distort_Y)) * uv_scale + uv_offset + float2(Offset_X, Offset_Y);
++	float2 pos 		= float2(v_in.uv.x * max(0.0,Distort_X), (1.0 - v_in.uv.y) * max(0.0,Distort_Y)) * uv_scale + uv_offset + float2(Offset_X, Offset_Y);
+ 	if (Glitch)
+ 		quantity 	*= lerp(pos.x, pos.y, rand_f);
+ 	float2 p 		= (pos * quantity); // number of hexes to be created
+@@ -110,12 +110,12 @@ float4 mainImage(VertData v_in) : TARGET
+ 
+ 	// make the border colorable - non_edge is scaled
+ 	float4 c = float4(non_edge, non_edge,non_edge,1.0) ;
+-	if (non_edge < 1)
++	if (non_edge < 1.0)
+ 	{
+ 		c = Hex_Color;
+ 		c.a = alpha;
+ 		if (Blend)
+-			c = lerp(rgba, c, 1 - non_edge);
++			c = lerp(rgba, c, 1.0 - non_edge);
+ 		return lerp(rgba,c,alpha);
+ 	}
+ 	return lerp(rgba, c * rgba, alpha);
+diff --git a/data/examples/hsl_hsv_saturation.shader b/data/examples/hsl_hsv_saturation.shader
+index c729990..9560bbf 100644
+--- a/data/examples/hsl_hsv_saturation.shader
++++ b/data/examples/hsl_hsv_saturation.shader
+@@ -72,7 +72,7 @@ float3 rgb2hsl(float3 c) {
+     float s = 0.0;
+     float l = (maxVal + minVal) / 2.0;
+ 
+-    if(delta != 0) {
++    if(delta != 0.0) {
+         if(l < 0.5) s = delta / (maxVal + minVal);
+         else s = delta / (2.0 - maxVal - minVal);
+ 
+@@ -115,12 +115,12 @@ float3 adjustColorWithOrder(float3 originalColor) {
+     if (adjustmentOrder == 1) {
+         // Parallel adjustment (both HSL and HSV operate on the original image and then blend)
+         float3 hslAdjusted = rgb2hsl(originalColor);
+-        hslAdjusted.y = pow(hslAdjusted.y, (1/hslGamma));
++        hslAdjusted.y = pow(hslAdjusted.y, (1.0/hslGamma));
+         hslAdjusted.y *= hslSaturationFactor;
+         float3 hslAdjustedColor = hsl2rgb(hslAdjusted);
+         
+         float3 hsvAdjusted = rgb2hsv(originalColor);
+-        hsvAdjusted.y = pow(hsvAdjusted.y, (1/hsvGamma));
++        hsvAdjusted.y = pow(hsvAdjusted.y, (1.0/hsvGamma));
+         hsvAdjusted.y *= hsvSaturationFactor;
+         float3 hsvAdjustedColor = hsv2rgb(hsvAdjusted);
+         
+@@ -130,22 +130,22 @@ float3 adjustColorWithOrder(float3 originalColor) {
+     else if (adjustmentOrder == 2) {
+         // HSL first, then HSV
+         float3 hslAdjusted = rgb2hsl(originalColor);
+-        hslAdjusted.y = pow(hslAdjusted.y, (1/hslGamma));
++        hslAdjusted.y = pow(hslAdjusted.y, (1.0/hslGamma));
+         hslAdjusted.y *= hslSaturationFactor;
+         float3 afterHSL = hsl2rgb(hslAdjusted);
+         float3 hsvAdjusted = rgb2hsv(afterHSL);
+-        hsvAdjusted.y = pow(hsvAdjusted.y, (1/hsvGamma));
++        hsvAdjusted.y = pow(hsvAdjusted.y, (1.0/hsvGamma));
+         hsvAdjusted.y *= hsvSaturationFactor;
+         return hsv2rgb(hsvAdjusted);
+     } 
+     else if (adjustmentOrder == 3) {
+         // HSV first, then HSL
+         float3 hsvAdjusted = rgb2hsv(originalColor);
+-        hsvAdjusted.y = pow(hsvAdjusted.y, (1/hsvGamma));
++        hsvAdjusted.y = pow(hsvAdjusted.y, (1.0/hsvGamma));
+         hsvAdjusted.y *= hsvSaturationFactor;
+         float3 afterHSV = hsv2rgb(hsvAdjusted);
+         float3 hslAdjusted = rgb2hsl(afterHSV);
+-        hslAdjusted.y = pow(hslAdjusted.y, (1/hslGamma));
++        hslAdjusted.y = pow(hslAdjusted.y, (1.0/hslGamma));
+         hslAdjusted.y *= hslSaturationFactor;
+         return hsl2rgb(hslAdjusted);
+     }
+diff --git a/data/examples/hue-rotaton.shader b/data/examples/hue-rotaton.shader
+index 5e17761..3361f86 100644
+--- a/data/examples/hue-rotaton.shader
++++ b/data/examples/hue-rotaton.shader
+@@ -41,9 +41,9 @@ uniform bool Hue_Override = false;
+ 
+ float3 HUEtoRGB(in float H)
+ {
+-	float R = abs(H * 6 - 3) - 1;
+-	float G = 2 - abs(H * 6 - 2);
+-	float B = 2 - abs(H * 6 - 4);
++	float R = abs(H * 6.0 - 3.0) - 1.0;
++	float G = 2.0 - abs(H * 6.0 - 2.0);
++	float B = 2.0 - abs(H * 6.0 - 4.0);
+ 	return saturate(float3(R,G,B));
+ }
+ 
+@@ -55,14 +55,14 @@ float3 RGBtoHCV(in float3 RGB)
+ 	float4 P = (RGB.g < RGB.b) ? float4(RGB.bg, -1.0, 2.0/3.0) : float4(RGB.gb, 0.0, -1.0/3.0);
+ 	float4 Q = (RGB.r < P.x) ? float4(P.xyw, RGB.r) : float4(RGB.r, P.yzx);
+ 	float C = Q.x - min(Q.w, Q.y);
+-	float H = abs((Q.w - Q.y) / (6 * C + Epsilon) + Q.z);
++	float H = abs((Q.w - Q.y) / (6.0 * C + Epsilon) + Q.z);
+ 	return float3(H, C, Q.x);
+ }
+ 
+ float3 HSVtoRGB(in float3 HSV)
+ {
+ 	float3 RGB = HUEtoRGB(HSV.x);
+-	return ((RGB - 1) * HSV.y + 1) * HSV.z;
++	return ((RGB - 1.0) * HSV.y + 1.0) * HSV.z;
+ }
+ 
+ float3 RGBtoHSV(in float3 RGB)
+diff --git a/data/examples/invert-luma.shader b/data/examples/invert-luma.shader
+index 1602ddb..11be3ee 100644
+--- a/data/examples/invert-luma.shader
++++ b/data/examples/invert-luma.shader
+@@ -28,9 +28,9 @@ float3 decodeSRGB(float3 screenRGB)
+ 
+ float3 HUEtoRGB(in float H)
+ {
+-	float R = abs(H * 6 - 3) - 1;
+-	float G = 2 - abs(H * 6 - 2);
+-	float B = 2 - abs(H * 6 - 4);
++	float R = abs(H * 6.0 - 3.0) - 1.0;
++	float G = 2.0 - abs(H * 6.0 - 2.0);
++	float B = 2.0 - abs(H * 6.0 - 4.0);
+ 	return float3(clamp(float3(R,G,B), float3(0.0, 0.0, 0.0), float3(1.0, 1.0, 1.0)));
+ }
+ 
+diff --git a/data/examples/matrix.effect b/data/examples/matrix.effect
+index 841326b..bd4fd95 100644
+--- a/data/examples/matrix.effect
++++ b/data/examples/matrix.effect
+@@ -97,7 +97,7 @@ float vorocloud(float2 p){
+ 	float flow = 1.0;
+ 	float time = elapsed_time;
+ 	if(Invert_Direction){
+-		flow *= -1;
++		flow *= -1.0;
+ 	}
+ 	/*
+ 	//periodically stop
+@@ -107,7 +107,7 @@ float vorocloud(float2 p){
+ 	}
+ 	*/
+ 		
+-	float r = clamp(Ratio,-50,50);
++	float r = clamp(Ratio,-50.0,50.0);
+     float2 pp = cos(float2(p.x * 14.0, (16.0 * p.y + cos(floor(p.x * 30.0)) + flow * time * PI2)) );
+     p = cos(p * 12.1 + pp * r + sin(time/PI)*(r/PI) + 0.5 * cos(pp.x * r + sin(time/PI)*(r/PI)));
+     
+@@ -134,7 +134,7 @@ float vorocloud(float2 p){
+ }
+ 
+ vec4 scene(float2 UV){
+-	float alpha = clamp(Alpha_Percentage *.01 ,0,1.0);
++	float alpha = clamp(Alpha_Percentage *.01 ,0.0,1.0);
+ 
+ 	float x = UV.x;
+ 	float y = UV.y;
+diff --git a/data/examples/motion_blur.shader b/data/examples/motion_blur.shader
+index 2657448..ef8e81f 100644
+--- a/data/examples/motion_blur.shader
++++ b/data/examples/motion_blur.shader
+@@ -9,5 +9,5 @@ uniform float strength<
+ 
+ float4 mainImage(VertData v_in) : TARGET
+ {
+-	return lerp(image.Sample(textureSampler, v_in.uv), previous_output.Sample(textureSampler, v_in.uv), 1.0 - pow(2, -7 * strength));
++	return lerp(image.Sample(textureSampler, v_in.uv), previous_output.Sample(textureSampler, v_in.uv), 1.0 - pow(2.0, -7.0 * strength));
+ }
+\ No newline at end of file
+diff --git a/data/examples/night_sky.shader b/data/examples/night_sky.shader
+index 099508b..108fbb9 100644
+--- a/data/examples/night_sky.shader
++++ b/data/examples/night_sky.shader
+@@ -213,8 +213,8 @@ float3 sampleBumps(float2 p, float2 uv, float radius, float spin) {
+ float4 mainImage(VertData v_in) : TARGET
+ {
+ 	float4 rgba;// = image.Sample(textureSampler, v_in.uv);
+-	float alpha = clamp(Alpha_Percentage *.01 ,0,1.0);
+-	float2 center_pixel_coordinates = float2((center_width_percentage * 0.01), (center_height_percentage * 0.01));
++	float alpha = clamp(Alpha_Percentage *.01 ,0.0,1.0);
++	float2 center_pixel_coordinates = float2((float(center_width_percentage) * 0.01), (float(center_height_percentage) * 0.01));
+ 	float2 st = v_in.uv* uv_scale;
+ 	float2 toCenter = center_pixel_coordinates - st;
+ 
+@@ -248,16 +248,16 @@ float4 mainImage(VertData v_in) : TARGET
+     float timeInterval = speed *.5; //5.0
+     float timeBucket = floor(time / timeInterval);  
+ 
+-    float2 moonPosition = float2(-1000, -1000);
++    float2 moonPosition = float2(-1000.0, -1000.0);
+     if (Include_Moon)
+     {   
+     	moonPosition = float2(Moon_Position_x, Moon_Position_y);
+ 	    col += points(moonPosition, uv, MOON_COLOR.rgb,moon_size, 0.3);
+ 	    // Moon bumps
+-	    col += sampleBumps(moonPosition, uv, moon_bump_size, 9. + fmod(time*.1,9));
++	    col += sampleBumps(moonPosition, uv, moon_bump_size, 9. + fmod(time*.1,9.0));
+     }
+ 
+-    for (float i = 0.; i < clamp(number_stars,0,100); i++) {
++    for (float i = 0.; i < float(clamp(number_stars,0,100)); i++) {
+ 	    float2 starPosition = float2(i/10., i/10.);
+         
+         starPosition.x = mapInterval(valueNoise11(timeBucket + i*827.913)-.4, 0., 1., 0.825, -0.825);
+diff --git a/data/examples/noise.shader b/data/examples/noise.shader
+index ff46ee5..6bd1ba2 100644
+--- a/data/examples/noise.shader
++++ b/data/examples/noise.shader
+@@ -29,7 +29,7 @@ float rand(float2 st)
+ 
+ float4 mainImage(VertData v_in) : TARGET
+ { 
+-  float time = rand_activation_f + (speed / 60) * elapsed_time * 0.00001;
++  float time = rand_activation_f + (speed / 60.0) * elapsed_time * 0.00001;
+ 
+   if (use_rand) {
+     time = rand_f;
+@@ -38,19 +38,20 @@ float4 mainImage(VertData v_in) : TARGET
+   float4 x;
+ 
+   if (monochromatic) {
+-    x = rand(float2(v_in.uv.x, v_in.uv.y) * scale + time + scale);
++    float rn = rand(float2(v_in.uv.x, v_in.uv.y) * scale + time + scale);
++    x = float4(rn, rn, rn, rn);
+   } else {
+     x = float4(
+-      rand(float2(v_in.uv.x, v_in.uv.y) * scale + time + 1 * scale),
+-      rand(float2(v_in.uv.x, v_in.uv.y) * scale + time + 2 * scale),
+-      rand(float2(v_in.uv.x, v_in.uv.y) * scale + time + 3 * scale),
+-      1
++      rand(float2(v_in.uv.x, v_in.uv.y) * scale + time + 1.0 * scale),
++      rand(float2(v_in.uv.x, v_in.uv.y) * scale + time + 2.0 * scale),
++      rand(float2(v_in.uv.x, v_in.uv.y) * scale + time + 3.0 * scale),
++      1.0
+     );
+   }
+ 
+   float4 rgba = image.Sample(textureSampler, v_in.uv);
+ 
+-  float3 output = lerp(rgba, x, noiseLevel);
++  float3 out_color = lerp(rgba.rgb, x.rgb, noiseLevel);
+ 
+-  return float4(output.r, output.g, output.b, rgba.a);
++  return float4(out_color.r, out_color.g, out_color.b, rgba.a);
+ }
+\ No newline at end of file
+diff --git a/data/examples/normal_map.shader b/data/examples/normal_map.shader
+index f4f3b01..fb6b5c0 100644
+--- a/data/examples/normal_map.shader
++++ b/data/examples/normal_map.shader
+@@ -27,7 +27,7 @@ float4 mainImage( VertData v_in ) : TARGET {
+   float2 step = float2(1.0, 1.0) / uv_size;
+   float2 vUv = v_in.uv;
+ 
+-  float dz = 1 / strength;
++  float dz = 1.0 / strength;
+   float dz2 = dz * dz;
+ 
+   float2 tlv = float2(vUv.x - step.x, vUv.y + step.y);
+diff --git a/data/examples/perlin_noise.shader b/data/examples/perlin_noise.shader
+index eebfc47..f8270c9 100644
+--- a/data/examples/perlin_noise.shader
++++ b/data/examples/perlin_noise.shader
+@@ -23,7 +23,7 @@
+ // Distributed under the MIT license. See LICENSE file.
+ // https://github.com/ashima/webgl-noise
+ //Converted to OpenGL by Q-mii & Exeldro March 8, 2022
+- float4 mod(float4 x, float4 y)
++ float4 sf_mod(float4 x, float4 y)
+ {
+   return x - y * floor(x / y);
+ }
+@@ -80,7 +80,7 @@ float pnoise(float2 P, float2 rep)
+ {
+   float4 Pi = floor(P.xyxy) + float4(0.0, 0.0, 1.0, 1.0);
+   float4 Pf = frac (P.xyxy) - float4(0.0, 0.0, 1.0, 1.0);
+-  Pi = mod(Pi, rep.xyxy); // To create noise with explicit period
++  Pi = sf_mod(Pi, rep.xyxy); // To create noise with explicit period
+   Pi = mod289(Pi);        // To avoid truncation effects in permutation
+   float4 ix = Pi.xzxz;
+   float4 iy = Pi.yyww;
+@@ -197,7 +197,7 @@ uniform string notes<
+ 			w *= 0.5;
+ 		}
+ 		if(inverted){
+-			o = 1 - o;
++			o = 1.0 - o;
+ 		}
+ 		if(apply_to_channel){
+ 			if(multiply){
+@@ -231,7 +231,7 @@ uniform string notes<
+ 			w *= 0.5;
+ 		}
+ 		if(inverted){
+-			o = 1 - o;
++			o = 1.0 - o;
+ 		}
+ 		if(apply_to_channel){
+ 			if(multiply){
+diff --git a/data/examples/pie-chart.shader b/data/examples/pie-chart.shader
+index 831a60e..3fe82f0 100644
+--- a/data/examples/pie-chart.shader
++++ b/data/examples/pie-chart.shader
+@@ -112,7 +112,7 @@ float4 mainImage(VertData v_in) : TARGET
+ {
+     const float pi = 3.14159265358979323846;
+ #ifdef OPENGL
+-    float[10] parts = float[10](part_1, part_2, part_3, part_4, part_5, part_6, part_7, part_8, part_9, part_10);
++    float[10] parts = float[10](float(part_1), float(part_2), float(part_3), float(part_4), float(part_5), float(part_6), float(part_7), float(part_8), float(part_9), float(part_10));
+     float4[10] colors = float4[10](color_1, color_2, color_3, color_4, color_5, color_6, color_7, color_8, color_9, color_10);
+ #else
+     float parts[] = {part_1, part_2, part_3, part_4, part_5, part_6, part_7, part_8, part_9, part_10};
+@@ -140,7 +140,7 @@ float4 mainImage(VertData v_in) : TARGET
+     angle = angle / (pi + pi);
+     float t = 0.0;
+     for(int i = 0; i < 10; i+=1) {
+-        float part = parts[i]/total;
++        float part = parts[i]/float(total);
+         if(angle > t && angle <= t+part){
+             return colors[i];
+         }
+diff --git a/data/examples/pixelation-transition.shader b/data/examples/pixelation-transition.shader
+index af57366..0cdb77b 100644
+--- a/data/examples/pixelation-transition.shader
++++ b/data/examples/pixelation-transition.shader
+@@ -44,7 +44,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 	uv /= scale;
+ 	uv /= uv_size;
+ 	uv += float2(center_x, center_y);
+-	uv = clamp(uv, 1.0/uv_size, 1.0);
++	uv = clamp(uv, 1.0/uv_size, float2(1.0, 1.0));
+ 	float4 rgba = image.Sample(textureSampler, uv);
+ 	if(convert_linear)
+         rgba.rgb = srgb_nonlinear_to_linear(rgba.rgb);
+diff --git a/data/examples/pixelation.effect b/data/examples/pixelation.effect
+index af82b22..2002b23 100644
+--- a/data/examples/pixelation.effect
++++ b/data/examples/pixelation.effect
+@@ -70,7 +70,7 @@ VertData mainTransform(VertData v_in)
+ 	vert_out.uv = v_in.uv * uv_scale + uv_offset;
+ 	if (doodle)
+ 	{
+-		float time = snap((1 + sin(elapsed_time)) * 0.5, Snap_Percent * .01);
++		float time = snap((1.0 + sin(elapsed_time)) * 0.5, Snap_Percent * .01);
+ 		float rand = snap(rand_f, Snap_Percent *.01);
+ 		float2 noise = rand3(v_in.pos.xyz + float3(time,0.0,0.0)).xy * (Doodle_Scale_Percent * .01);
+ 		vert_out.uv.xy += noise;
+@@ -85,7 +85,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 
+ 	float2 pixelated_high = px / float(strength);
+ 	float2 pixelated_low = float2(floor(pixelated_high.x), floor(pixelated_high.y)) * strength;
+-	pixelated_high = pixelated_low + ((strength - 1) / strength);
++	pixelated_high = pixelated_low + ((strength - 1.0) / strength);
+ 	
+ 	return (image.Sample(textureSampler, pixelated_low * uv_pixel_interval) +
+ 		image.Sample(textureSampler, pixelated_high * uv_pixel_interval)) * 0.5;
+diff --git a/data/examples/pulse.effect b/data/examples/pulse.effect
+index 5e1df5c..a4dc68f 100644
+--- a/data/examples/pulse.effect
++++ b/data/examples/pulse.effect
+@@ -47,12 +47,12 @@ VertData mainTransform(VertData v_in)
+ 	VertData vert_out;
+ 
+ 	float3 pos = v_in.pos.xyz;
+-	float3 direction_from_center = float3((v_in.uv.x - 0.5) * uv_pixel_interval.y / uv_pixel_interval.x, v_in.uv.y - 0.5, 0);
+-	float3 min_pos = pos + direction_from_center * min_growth_pixels / 2;
+-	float3 max_pos = pos + direction_from_center * max_growth_pixels / 2;
++	float3 direction_from_center = float3((v_in.uv.x - 0.5) * uv_pixel_interval.y / uv_pixel_interval.x, v_in.uv.y - 0.5, 0.0);
++	float3 min_pos = pos + direction_from_center * min_growth_pixels / 2.0;
++	float3 max_pos = pos + direction_from_center * max_growth_pixels / 2.0;
+ 
+-	float t = (1 + sin(elapsed_time * speed)) / 2;
+-	float3 current_pos = min_pos * (1 - t) + max_pos * t;
++	float t = (1.0 + sin(elapsed_time * speed)) / 2.0;
++	float3 current_pos = min_pos * (1.0 - t) + max_pos * t;
+ 
+ 	vert_out.pos = mul(float4(current_pos, 1.0), ViewProj);
+ 	vert_out.uv = v_in.uv * uv_scale + uv_offset;
+diff --git a/data/examples/rain-window.shader b/data/examples/rain-window.shader
+index 297e99a..ba213a8 100644
+--- a/data/examples/rain-window.shader
++++ b/data/examples/rain-window.shader
+@@ -41,7 +41,7 @@ uniform float speed<
+ uniform bool debug = false;
+ 
+ 
+-float fract(float v){
++float sf_fract(float v){
+     return v - floor(v);
+ }
+ 
+@@ -69,7 +69,7 @@ float4 N14(float t) {
+ 	return fract4(sin(t*float4(123., 1024., 1456., 264.))*float4(6547., 345., 8799., 1564.));
+ }
+ float N(float t) {
+-    return fract(sin(t*12345.564)*7658.76);
++    return sf_fract(sin(t*12345.564)*7658.76);
+ }
+ 
+ float Saw(float b, float t) {
+@@ -93,7 +93,7 @@ float2 Drops(float2 uv, float t) {
+     // DEFINE SPACES
+     id = floor(uv*grid);
+     float3 n = N13(id.x*35.2+id.y*2376.1);
+-    float2 st = fract2(uv*grid)-float2(.5, 0);
++    float2 st = fract2(uv*grid)-float2(.5, 0.0);
+     
+     // POSITION DROPS
+     //clamp(2*x,0,2)+clamp(1-x*.5, -1.5, .5)+1.5-2
+@@ -104,7 +104,7 @@ float2 Drops(float2 uv, float t) {
+     float distort = sin(y+sin(y));
+     x += distort*(.5-abs(x))*(n.z-.5);
+     x *= .7;
+-    float ti = fract(t+n.z);
++    float ti = sf_fract(t+n.z);
+     y = (Saw(.85, ti)-.5)*.9+.5;
+     float2 p = float2(x, y);
+     
+@@ -130,7 +130,7 @@ float2 Drops(float2 uv, float t) {
+     y += N(id.x);
+     float trail2 = smoothstep(dSize*r, .0, cd);
+     float droplets = max(0., (sin(y*(1.-y)*120.)-st.y))*trail2*trailFront*n.z;
+-    y = fract(y*10.)+(st.y-.5);
++    y = sf_fract(y*10.)+(st.y-.5);
+     float dd = length(st-float2(x, y));
+     droplets = smoothstep(dSize*N(id.x), 0., dd);
+     float m = Drop+droplets*r*trailFront;
+@@ -151,8 +151,8 @@ float StaticDrops(float2 uv, float t) {
+     float2 p = (n.xy-.5)*0.5;
+     float d = length(uv-p);
+     
+-    float fade = Saw(.025, fract(t+n.z));
+-    float c = smoothstep(size, 0., d)*fract(n.z*10.)*fade;
++    float fade = Saw(.025, sf_fract(t+n.z));
++    float c = smoothstep(size, 0., d)*sf_fract(n.z*10.)*fade;
+ 
+     return c;
+ }
+diff --git a/data/examples/rainbow.shader b/data/examples/rainbow.shader
+index 7b0ebfd..2a923f9 100644
+--- a/data/examples/rainbow.shader
++++ b/data/examples/rainbow.shader
+@@ -66,13 +66,13 @@ float4 HSLtoRGB(float4 hsl) {
+ 	float v1 = 0.0;
+ 	float v2 = 0.0;
+ 	
+-	if (hsl.y == 0) {
++	if (hsl.y == 0.0) {
+ 		rgb.xyz = hsl.zzz;
+ 	}
+ 	else {
+ 		
+ 		if (hsl.z < 0.5) {
+-			v2 = hsl.z * (1 + hsl.y);
++			v2 = hsl.z * (1.0 + hsl.y);
+ 		}
+ 		else {
+ 			v2 = (hsl.z + hsl.y) - (hsl.y * hsl.z);
+@@ -95,7 +95,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 	float time = (elapsed_time * clamp(Speed, -5.0, 5.0)) / clamp(Spread, 0.25, 10.0);	
+ 
+ 	//set colors and direction
+-	float hue = (-1 * lPos.x) / 2.0;
++	float hue = (-1.0 * lPos.x) / 2.0;
+ 
+ 	if (Rotational && (Vertical == false))
+ 	{
+@@ -107,7 +107,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 
+ 	if (Vertical && (Rotational == false))
+ 	{
+-		hue = (-1 * lPos.y) * 0.5;
++		hue = (-1.0 * lPos.y) * 0.5;
+ 	}	
+ 
+ 	hue += time;
+@@ -125,7 +125,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 		float4 luma_color = float4(luma, luma, luma, luma);
+ 		if (Replace_Image_Color)
+ 			color = luma_color;
+-		rgba = lerp(original_color, rgba * color,clamp(Alpha_Percentage *.01 ,0,1.0));
++		rgba = lerp(original_color, rgba * color,clamp(Alpha_Percentage *.01 ,0.0,1.0));
+ 		
+ 	}
+     if (Apply_To_Specific_Color)
+@@ -133,7 +133,7 @@ float4 mainImage(VertData v_in) : TARGET
+         color = image.Sample(textureSampler, v_in.uv);
+         original_color = color;
+         color = (distance(color.rgb, Color_To_Replace.rgb) <= 0.075) ? rgba : color;
+-        rgba = lerp(original_color, color, clamp(Alpha_Percentage * .01, 0, 1.0));
++        rgba = lerp(original_color, color, clamp(Alpha_Percentage * .01, 0.0, 1.0));
+     }
+ 	return rgba;
+ }
+diff --git a/data/examples/rectangular_drop_shadow.shader b/data/examples/rectangular_drop_shadow.shader
+index edb46e2..b73bf3a 100644
+--- a/data/examples/rectangular_drop_shadow.shader
++++ b/data/examples/rectangular_drop_shadow.shader
+@@ -25,21 +25,21 @@ uniform float4 shadow_color;
+ 
+ float4 mainImage(VertData v_in) : TARGET
+ {
+-    int shadow_blur_samples = int(pow(shadow_blur_size * 2 + 1, 2));
++    int shadow_blur_samples = int(pow(float(shadow_blur_size * 2 + 1), 2.0));
+     
+     float4 color = image.Sample(textureSampler, v_in.uv);
+-    float2 shadow_uv = float2(v_in.uv.x - uv_pixel_interval.x * int(shadow_offset_x), 
+-                              v_in.uv.y - uv_pixel_interval.y * int(shadow_offset_y));
++    float2 shadow_uv = float2(v_in.uv.x - uv_pixel_interval.x * float(int(shadow_offset_x)), 
++                              v_in.uv.y - uv_pixel_interval.y * float(int(shadow_offset_y)));
+                               
+-    float start_of_overlap_x = max(0, shadow_uv.x - shadow_blur_size * uv_pixel_interval.x);
+-    float end_of_overlap_x = min(1, shadow_uv.x + shadow_blur_size * uv_pixel_interval.x);
+-    float x_proportion = (end_of_overlap_x - start_of_overlap_x) / (2 * shadow_blur_size * uv_pixel_interval.x);
++    float start_of_overlap_x = max(0.0, shadow_uv.x - float(shadow_blur_size) * uv_pixel_interval.x);
++    float end_of_overlap_x = min(1.0, shadow_uv.x + float(shadow_blur_size) * uv_pixel_interval.x);
++    float x_proportion = (end_of_overlap_x - start_of_overlap_x) / (2.0 * float(shadow_blur_size) * uv_pixel_interval.x);
+     
+-    float start_of_overlap_y = max(0, shadow_uv.y - shadow_blur_size * uv_pixel_interval.y);
+-    float end_of_overlap_y = min(1, shadow_uv.y + shadow_blur_size * uv_pixel_interval.y);
+-    float y_proportion = (end_of_overlap_y - start_of_overlap_y) / (2 * shadow_blur_size * uv_pixel_interval.y);
++    float start_of_overlap_y = max(0.0, shadow_uv.y - float(shadow_blur_size) * uv_pixel_interval.y);
++    float end_of_overlap_y = min(1.0, shadow_uv.y + float(shadow_blur_size) * uv_pixel_interval.y);
++    float y_proportion = (end_of_overlap_y - start_of_overlap_y) / (2.0 * float(shadow_blur_size) * uv_pixel_interval.y);
+     
+     float4 final_shadow_color = float4(shadow_color.r, shadow_color.g, shadow_color.b, shadow_color.a * x_proportion * y_proportion);
+     
+-    return final_shadow_color * (1-color.a) + color;
++    return final_shadow_color * (1.0-color.a) + color;
+ }
+diff --git a/data/examples/remove_partial_pixels.shader b/data/examples/remove_partial_pixels.shader
+index e04f43b..d5857df 100644
+--- a/data/examples/remove_partial_pixels.shader
++++ b/data/examples/remove_partial_pixels.shader
+@@ -14,7 +14,7 @@ uniform string notes<
+ 
+ float4 mainImage(VertData v_in) : TARGET
+ {
+-    float min_alpha = clamp(minimum_alpha_percent * .01, -1.0, 101.0);
++    float min_alpha = clamp(float(minimum_alpha_percent) * .01, -1.0, 101.0);
+     float4 output_color = image.Sample(textureSampler, v_in.uv);
+     if (output_color.a < min_alpha)
+     {
+diff --git a/data/examples/repeat_texture.effect b/data/examples/repeat_texture.effect
+index dd644d5..645d97d 100644
+--- a/data/examples/repeat_texture.effect
++++ b/data/examples/repeat_texture.effect
+@@ -66,7 +66,7 @@ struct VertOut {
+ VertOut VSDefault(VertIn vert_in)
+ {
+ 	VertOut vert_out;
+-	vert_out.pos = mul(float4(vert_in.pos.xyz, 1 ), ViewProj);
++	vert_out.pos = mul(float4(vert_in.pos.xyz, 1.0 ), ViewProj);
+     vert_out.uv_1 = vert_in.uv_0;
+ 	vert_out.uv_0  = vert_in.uv_0 * sqrt(copies);
+ 	return vert_out;
+@@ -78,7 +78,7 @@ float4 PSDrawBare(VertOut vert_in) : TARGET
+     float4 tex = tex_image.Sample(tex_sampler, vert_in.uv_0);
+     float4 base = image.Sample(base_sampler, vert_in.uv_1);
+ 
+-    return (1 - alpha) * base + (alpha) * tex;
++    return (1.0 - alpha) * base + (alpha) * tex;
+ }
+ 
+ technique Draw
+diff --git a/data/examples/rgb_color_wheel.shader b/data/examples/rgb_color_wheel.shader
+index c3b16df..2a56b05 100644
+--- a/data/examples/rgb_color_wheel.shader
++++ b/data/examples/rgb_color_wheel.shader
+@@ -48,7 +48,7 @@ float3 hsv2rgb(float3 c)
+     return c.z * lerp(K.xxx, saturate(p - K.xxx), c.y);
+ }
+ 
+-float mod(float x, float y)
++float sf_mod(float x, float y)
+ {
+ 	return x - y * floor(x / y);
+ }
+@@ -58,12 +58,12 @@ float4 mainImage(VertData v_in) : TARGET
+ 	const float PI = 3.14159265f;//acos(-1);
+ 	float PI180th = 0.0174532925; //PI divided by 180
+ 	float4 rgba = image.Sample(textureSampler, v_in.uv);
+-	float2 center_pixel_coordinates = float2((center_width_percentage * 0.01), (center_height_percentage * 0.01) );
++	float2 center_pixel_coordinates = float2((float(center_width_percentage) * 0.01), (float(center_height_percentage) * 0.01) );
+ 	float2 st = v_in.uv* uv_scale;
+ 	float2 toCenter = center_pixel_coordinates - st ;
+ 	float r = length(toCenter) * color_depth;
+ 	float angle = atan2(toCenter.y ,toCenter.x );
+-	float angleMod = (elapsed_time * mod(speed ,18)) / 18;
++	float angleMod = (elapsed_time * sf_mod(speed ,18.0)) / 18.0;
+ 
+ 	rgba.rgb = hsv2rgb(float3((angle / PI*0.5) + angleMod,r,1.0));
+ 
+@@ -76,7 +76,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 		float luma = color.r * 0.299 + color.g * 0.587 + color.b * 0.114;
+ 		if (Replace_Image_Color)
+ 			color = float4(luma, luma, luma, luma);
+-		rgba = lerp(original_color, rgba * color,clamp(Alpha_Percentage *.01 ,0,1.0));
++		rgba = lerp(original_color, rgba * color,clamp(Alpha_Percentage *.01 ,0.0,1.0));
+ 		
+ 	}
+     if (Apply_To_Specific_Color)
+@@ -84,7 +84,7 @@ float4 mainImage(VertData v_in) : TARGET
+         color = image.Sample(textureSampler, v_in.uv);
+         original_color = color;
+         color = (distance(color.rgb, Color_To_Replace.rgb) <= 0.075) ? rgba : color;
+-        rgba = lerp(original_color, color, clamp(Alpha_Percentage * .01, 0, 1.0));
++        rgba = lerp(original_color, color, clamp(Alpha_Percentage * .01, 0.0, 1.0));
+     }
+ 
+ 	return rgba;
+diff --git a/data/examples/ripple.shader b/data/examples/ripple.shader
+index 9d8f9e4..008ef7a 100644
+--- a/data/examples/ripple.shader
++++ b/data/examples/ripple.shader
+@@ -36,7 +36,7 @@ uniform float center_pos_y<
+ 
+ float4 mainImage(VertData v_in) : TARGET
+ {
+-    float2 cPos = (v_in.uv * 2 ) -1;
++    float2 cPos = (v_in.uv * 2.0 ) -1.0;
+     float2 center_pos = float2(center_pos_x, center_pos_y);
+     float cLength = distance(cPos, center_pos);
+ 	float2 uv = v_in.uv+(cPos/cLength)*cos(cLength*distance_factor-elapsed_time*time_factor) * power_factor / 100.0;
+diff --git a/data/examples/rotating-source.shader b/data/examples/rotating-source.shader
+index 903af90..0c3c918 100644
+--- a/data/examples/rotating-source.shader
++++ b/data/examples/rotating-source.shader
+@@ -45,7 +45,7 @@ float4 mainImage(VertData v_in) : TARGET
+     float y_aspectratio = keep_aspectratio ? uv_size.y : 1.0;
+     //get position on of the texture and focus on the middle
+     float i_rotation;
+-    if (spin_speed == 0){
++    if (spin_speed == 0.0){
+         //turn angle number into pi number
+         i_rotation = rotation/57.295779513;
+     }else{
+@@ -63,7 +63,7 @@ float4 mainImage(VertData v_in) : TARGET
+     }
+         
+     //get the distance from the centers
+-    float i_distance = sqrt(pow(i_point.x,2) + pow(i_point.y,2));
++    float i_distance = sqrt(pow(i_point.x,2.0) + pow(i_point.y,2.0));
+     //multiple distance by the zoomin value
+     i_distance *= zoomin;
+         
+diff --git a/data/examples/rotatoe.effect b/data/examples/rotatoe.effect
+index bca11e7..b28dead 100644
+--- a/data/examples/rotatoe.effect
++++ b/data/examples/rotatoe.effect
+@@ -96,7 +96,7 @@ VertData mainTransform(VertData v_in)
+ 	VertData vert_out;
+ 	vert_out.pos =  mul(float4(v_in.pos.xyz, 1.0), ViewProj);
+ 
+-	float speed = speed_percent * 0.01;
++	float speed = float(speed_percent) * 0.01;
+ 	// circular easing variable
+ 	float PI = 3.1415926535897932384626433832795; //acos(-1);
+ 	float PI180th = 0.0174532925; //PI divided by 180
+@@ -117,7 +117,7 @@ float4 mainImage(VertData v_in) : TARGET
+ {
+ 	float4 rgba = image.Sample(textureSampler, v_in.uv);
+ 	
+-	float speed = speed_percent * 0.01;
++	float speed = float(speed_percent) * 0.01;
+ 	// circular easing variable
+ 	float PI = 3.1415926535897932384626433832795; //acos(-1);
+ 	float PI180th = 0.0174532925; //PI divided by 180
+@@ -129,7 +129,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 	// use matrix to transform pixels
+ 	if (Rotate_Pixels)
+ 	{
+-		float2 center_pixel_coordinates = float2((center_width_percentage * 0.01), (center_height_percentage * 0.01) );
++		float2 center_pixel_coordinates = float2((float(center_width_percentage) * 0.01), (float(center_height_percentage) * 0.01) );
+ 		rgba = image.Sample(textureSampler, mul(float3(v_in.uv - center_pixel_coordinates, 1.0), rotAxis(float3(Axis_X ,Axis_Y, Axis_Z ), (angle_degrees * t))).xy + center_pixel_coordinates);
+ 	}
+ 	if (Rotate_Colors)
+diff --git a/data/examples/rounded_rect.shader b/data/examples/rounded_rect.shader
+index 5c024d8..daef4d5 100644
+--- a/data/examples/rounded_rect.shader
++++ b/data/examples/rounded_rect.shader
+@@ -22,13 +22,13 @@ float4 mainImage(VertData v_in) : TARGET
+     float4 output_color = image.Sample(textureSampler, v_in.uv);
+     
+     float2 pixel_position = float2(mirrored_tex_coord.x / uv_pixel_interval.x, mirrored_tex_coord.y / uv_pixel_interval.y);
+-    float pixel_distance_from_center = distance(pixel_position, float2(corner_radius, corner_radius));
++    float pixel_distance_from_center = distance(pixel_position, float2(float(corner_radius), float(corner_radius)));
+     
+-    bool is_in_corner = pixel_position.x < corner_radius && pixel_position.y < corner_radius;
+-    bool is_within_radius = pixel_distance_from_center <= corner_radius;
++    bool is_in_corner = pixel_position.x < float(corner_radius) && pixel_position.y < float(corner_radius);
++    bool is_within_radius = pixel_distance_from_center <= float(corner_radius);
+     
+-    bool is_within_edge_border = !is_in_corner && (pixel_position.x < 0 && pixel_position.x >= -border_thickness || pixel_position.y < 0 && pixel_position.y >= -border_thickness);
+-    bool is_within_corner_border = is_in_corner && pixel_distance_from_center > corner_radius && pixel_distance_from_center <= (corner_radius + border_thickness);
++    bool is_within_edge_border = !is_in_corner && (pixel_position.x < 0.0 && pixel_position.x >= -float(border_thickness) || pixel_position.y < 0.0 && pixel_position.y >= -float(border_thickness));
++    bool is_within_corner_border = is_in_corner && pixel_distance_from_center > float(corner_radius) && pixel_distance_from_center <= float(corner_radius + border_thickness);
+     
+-    return ((!is_in_corner || is_within_radius)?output_color:float4(0,0,0,0)) + ((is_within_edge_border || is_within_corner_border)?border_color:float4(0,0,0,0));
++    return ((!is_in_corner || is_within_radius)?output_color:float4(0.0,0.0,0.0,0.0)) + ((is_within_edge_border || is_within_corner_border)?border_color:float4(0.0,0.0,0.0,0.0));
+ }
+diff --git a/data/examples/rounded_rect2.shader b/data/examples/rounded_rect2.shader
+index a19d391..4356f5a 100644
+--- a/data/examples/rounded_rect2.shader
++++ b/data/examples/rounded_rect2.shader
+@@ -45,16 +45,16 @@ float4 mainImage(VertData v_in) : TARGET
+         return float4(1.0,0.0,0.0,0.0);
+     }
+     float check_dist = float(corner_radius);
+-    if(border_thickness > check_dist)
+-        check_dist = border_thickness;
+-    if(image.Sample(textureSampler, v_in.uv + float2(check_dist*uv_pixel_interval.x,0)).a < alpha_cut_off){
++    if(float(border_thickness) > check_dist)
++        check_dist = float(border_thickness);
++    if(image.Sample(textureSampler, v_in.uv + float2(check_dist*uv_pixel_interval.x,0.0)).a < alpha_cut_off){
+         closedEdgeX = int(check_dist);
+-    }else if(image.Sample(textureSampler, v_in.uv + float2(-check_dist*uv_pixel_interval.x,0)).a < alpha_cut_off){
++    }else if(image.Sample(textureSampler, v_in.uv + float2(-check_dist*uv_pixel_interval.x,0.0)).a < alpha_cut_off){
+         closedEdgeX = int(-check_dist);
+     }
+-    if(image.Sample(textureSampler, v_in.uv + float2(0,check_dist*uv_pixel_interval.y)).a < alpha_cut_off){
++    if(image.Sample(textureSampler, v_in.uv + float2(0.0,check_dist*uv_pixel_interval.y)).a < alpha_cut_off){
+         closedEdgeY = int(check_dist);
+-    }else if(image.Sample(textureSampler, v_in.uv + float2(0,-check_dist*uv_pixel_interval.y)).a < alpha_cut_off){
++    }else if(image.Sample(textureSampler, v_in.uv + float2(0.0,-check_dist*uv_pixel_interval.y)).a < alpha_cut_off){
+         closedEdgeY = int(-check_dist);
+     }
+     if(closedEdgeX == 0 && closedEdgeY == 0){
+@@ -62,23 +62,23 @@ float4 mainImage(VertData v_in) : TARGET
+     }
+     if(!faster_scan || closedEdgeX != 0){
+         [loop] for(int x = 1;float(x)<check_dist ;x++){
+-            if(image.Sample(textureSampler, v_in.uv + float2(x*uv_pixel_interval.x, 0)).a < alpha_cut_off){
++            if(image.Sample(textureSampler, v_in.uv + float2(float(x)*uv_pixel_interval.x, 0.0)).a < alpha_cut_off){
+                 closedEdgeX = x;
+                 break;
+             }
+-            if(image.Sample(textureSampler, v_in.uv + float2(-x*uv_pixel_interval.x, 0)).a < alpha_cut_off){
++            if(image.Sample(textureSampler, v_in.uv + float2(-float(x)*uv_pixel_interval.x, 0.0)).a < alpha_cut_off){
+                 closedEdgeX = -x;
+                 break;
+             }
+         }
+     }
+     if(!faster_scan || closedEdgeY != 0){
+-        [loop] for(int y = 1;y<check_dist;y++){
+-            if(image.Sample(textureSampler, v_in.uv + float2(0, y*uv_pixel_interval.y)).a < alpha_cut_off){
++        [loop] for(int y = 1;float(y)<check_dist;y++){
++            if(image.Sample(textureSampler, v_in.uv + float2(0.0, float(y)*uv_pixel_interval.y)).a < alpha_cut_off){
+                 closedEdgeY = y;
+                 break;
+             }
+-            if(image.Sample(textureSampler, v_in.uv + float2(0, -y*uv_pixel_interval.y)).a < alpha_cut_off){
++            if(image.Sample(textureSampler, v_in.uv + float2(0.0, -float(y)*uv_pixel_interval.y)).a < alpha_cut_off){
+                 closedEdgeY = -y;
+                 break;
+             }
+@@ -115,24 +115,24 @@ float4 mainImage(VertData v_in) : TARGET
+         }
+     }
+ 
+-    float d = distance(float2(closedEdgeXabs, closedEdgeYabs), float2(check_dist,check_dist));
++    float d = distance(float2(float(closedEdgeXabs), float(closedEdgeYabs)), float2(check_dist,check_dist));
+     if(d > check_dist && border_thickness > corner_radius){
+         if(closedEdgeXabs < corner_radius && closedEdgeYabs < corner_radius){
+-            float cd = distance(float2(closedEdgeXabs, closedEdgeYabs), float2(corner_radius,corner_radius));
+-            if(floor(cd) > corner_radius)
++            float cd = distance(float2(float(closedEdgeXabs), float(closedEdgeYabs)), float2(float(corner_radius),float(corner_radius)));
++            if(floor(cd) > float(corner_radius))
+                 return float4(0.0,0.0,0.0,0.0);
+-            if(cd > corner_radius){
+-                d = border_thickness + cd - corner_radius;
+-            } else if(d > border_thickness){
+-                d = border_thickness;    
++            if(cd > float(corner_radius)){
++                d = float(border_thickness) + cd - float(corner_radius);
++            } else if(d > float(border_thickness)){
++                d = float(border_thickness);    
+             }
+-        }else if(d > border_thickness){
+-            d = border_thickness;
++        }else if(d > float(border_thickness)){
++            d = float(border_thickness);
+         }
+     }
+     if(floor(d) <= check_dist){
+         if(border_thickness > 0){
+-            if(ceil(check_dist-d) <= border_thickness){
++            if(ceil(check_dist-d) <= float(border_thickness)){
+                 float4 fade_color = border_color;
+                 fade_color.a = border_alpha_end + ((check_dist-d)/ float(border_thickness))*(border_alpha_start-border_alpha_end);
+                 if(border_alpha_start < border_alpha_end){
+@@ -142,13 +142,13 @@ float4 mainImage(VertData v_in) : TARGET
+                 if(d > check_dist)
+                     fade_color.a *= 1.0 -(d - check_dist);
+                 return fade_color;
+-            }else if(d >= 0 && floor(check_dist-d) <= border_thickness && border_alpha_start >= border_alpha_end){
++            }else if(d >= 0.0 && floor(check_dist-d) <= float(border_thickness) && border_alpha_start >= border_alpha_end){
+                 float4 fade_color = border_color;
+                 float f;
+-                if(border_thickness > (check_dist-d))
+-                    f = border_thickness - (check_dist-d);
++                if(float(border_thickness) > (check_dist-d))
++                    f = float(border_thickness) - (check_dist-d);
+                 else
+-                    f = 1.0 -((check_dist-d) - border_thickness);
++                    f = 1.0 -((check_dist-d) - float(border_thickness));
+                 fade_color.rgb = pixel.rgb * (1.0 - f) + fade_color.rgb * f;
+                 return fade_color;
+             }
+diff --git a/data/examples/rounded_rect_per_corner.shader b/data/examples/rounded_rect_per_corner.shader
+index fc02819..e5b0a66 100644
+--- a/data/examples/rounded_rect_per_corner.shader
++++ b/data/examples/rounded_rect_per_corner.shader
+@@ -70,14 +70,14 @@ float4 mainImage(VertData v_in) : TARGET
+     int corner_radius_bottom = corner_radius_bl>corner_radius_br?corner_radius_bl:corner_radius_br;
+     int corner_radius_left = corner_radius_tl>corner_radius_bl?corner_radius_tl:corner_radius_bl;
+     
+-    if(image.Sample(textureSampler, v_in.uv + float2(corner_radius_right*uv_pixel_interval.x,0)).a < alpha_cut_off){
++    if(image.Sample(textureSampler, v_in.uv + float2(float(corner_radius_right)*uv_pixel_interval.x,0.0)).a < alpha_cut_off){
+         closedEdgeX = corner_radius_right;
+-    }else if(image.Sample(textureSampler, v_in.uv + float2(-corner_radius_left*uv_pixel_interval.x,0)).a < alpha_cut_off){
++    }else if(image.Sample(textureSampler, v_in.uv + float2(-float(corner_radius_left)*uv_pixel_interval.x,0.0)).a < alpha_cut_off){
+         closedEdgeX = -corner_radius_left;
+     }
+-    if(image.Sample(textureSampler, v_in.uv + float2(0,corner_radius_bottom*uv_pixel_interval.y)).a < alpha_cut_off){
++    if(image.Sample(textureSampler, v_in.uv + float2(0.0,float(corner_radius_bottom)*uv_pixel_interval.y)).a < alpha_cut_off){
+         closedEdgeY = corner_radius_bottom;
+-    }else if(image.Sample(textureSampler, v_in.uv + float2(0,-corner_radius_top*uv_pixel_interval.y)).a < alpha_cut_off){
++    }else if(image.Sample(textureSampler, v_in.uv + float2(0.0,-float(corner_radius_top)*uv_pixel_interval.y)).a < alpha_cut_off){
+         closedEdgeY = -corner_radius_top;
+     }
+     if(closedEdgeX == 0 && closedEdgeY == 0){
+@@ -85,13 +85,13 @@ float4 mainImage(VertData v_in) : TARGET
+     }
+     if(closedEdgeX != 0){
+         [loop] for(int x = 1;x<corner_radius_right;x++){
+-            if(image.Sample(textureSampler, v_in.uv + float2(x*uv_pixel_interval.x, 0)).a < alpha_cut_off){
++            if(image.Sample(textureSampler, v_in.uv + float2(float(x)*uv_pixel_interval.x, 0.0)).a < alpha_cut_off){
+                 closedEdgeX = x;
+                 break;
+             }
+         }
+         [loop] for(int x = 1;x<corner_radius_left;x++){
+-            if(image.Sample(textureSampler, v_in.uv + float2(-x*uv_pixel_interval.x, 0)).a < alpha_cut_off){
++            if(image.Sample(textureSampler, v_in.uv + float2(-float(x)*uv_pixel_interval.x, 0.0)).a < alpha_cut_off){
+                 closedEdgeX = -x;
+                 break;
+             }
+@@ -99,13 +99,13 @@ float4 mainImage(VertData v_in) : TARGET
+     }
+     if(closedEdgeY != 0){
+         [loop] for(int y = 1;y<corner_radius_bottom;y++){
+-            if(image.Sample(textureSampler, v_in.uv + float2(0, y*uv_pixel_interval.y)).a < alpha_cut_off){
++            if(image.Sample(textureSampler, v_in.uv + float2(0.0, float(y)*uv_pixel_interval.y)).a < alpha_cut_off){
+                 closedEdgeY = y;
+                 break;
+             }
+         }
+         [loop] for(int y = 1;y<corner_radius_top;y++){
+-            if(image.Sample(textureSampler, v_in.uv + float2(0, -y*uv_pixel_interval.y)).a < alpha_cut_off){
++            if(image.Sample(textureSampler, v_in.uv + float2(0.0, -float(y)*uv_pixel_interval.y)).a < alpha_cut_off){
+                 closedEdgeY = -y;
+                 break;
+             }
+@@ -129,7 +129,7 @@ float4 mainImage(VertData v_in) : TARGET
+     if(closedEdgeXabs == 0){
+         if(closedEdgeYabs <= border_thickness){
+             float4 fade_color = border_color;
+-            fade_color.a = border_alpha_end + (closedEdgeYabs / border_thickness)*(border_alpha_start-border_alpha_end);
++            fade_color.a = border_alpha_end + (float(closedEdgeYabs) / float(border_thickness))*(border_alpha_start-border_alpha_end);
+             return fade_color;
+         }else{
+             return pixel;
+@@ -138,7 +138,7 @@ float4 mainImage(VertData v_in) : TARGET
+     if(closedEdgeYabs == 0){
+         if(closedEdgeXabs <= border_thickness){
+             float4 fade_color = border_color;
+-            fade_color.a = border_alpha_end + (closedEdgeXabs / border_thickness)*(border_alpha_start-border_alpha_end);
++            fade_color.a = border_alpha_end + (float(closedEdgeXabs) / float(border_thickness))*(border_alpha_start-border_alpha_end);
+             return fade_color;
+         }else{
+             return pixel;
+@@ -147,7 +147,7 @@ float4 mainImage(VertData v_in) : TARGET
+     if(closedEdgeXabs > corner_radius){
+         if(closedEdgeYabs <= border_thickness){
+             float4 fade_color = border_color;
+-            fade_color.a = border_alpha_end + (closedEdgeYabs / border_thickness)*(border_alpha_start-border_alpha_end);
++            fade_color.a = border_alpha_end + (float(closedEdgeYabs) / float(border_thickness))*(border_alpha_start-border_alpha_end);
+             return fade_color;
+         }else{
+             return pixel;
+@@ -156,17 +156,17 @@ float4 mainImage(VertData v_in) : TARGET
+     if(closedEdgeYabs > corner_radius){
+         if(closedEdgeXabs <= border_thickness){
+             float4 fade_color = border_color;
+-            fade_color.a = border_alpha_end + (closedEdgeXabs / border_thickness)*(border_alpha_start-border_alpha_end);
++            fade_color.a = border_alpha_end + (float(closedEdgeXabs) / float(border_thickness))*(border_alpha_start-border_alpha_end);
+             return fade_color;
+         }else{
+             return pixel;
+         }
+     }
+-    float d = distance(float2(closedEdgeXabs, closedEdgeYabs), float2(corner_radius,corner_radius));
+-    if(d<corner_radius){
+-        if(corner_radius-d <= border_thickness){
++    float d = distance(float2(float(closedEdgeXabs), float(closedEdgeYabs)), float2(float(corner_radius),float(corner_radius)));
++    if(d<float(corner_radius)){
++        if(float(corner_radius)-d <= float(border_thickness)){
+             float4 fade_color = border_color;
+-            fade_color.a = border_alpha_end + ((corner_radius-d)/ border_thickness)*(border_alpha_start-border_alpha_end);
++            fade_color.a = border_alpha_end + ((float(corner_radius)-d)/ float(border_thickness))*(border_alpha_start-border_alpha_end);
+             return fade_color;
+         }else{
+             return pixel;
+diff --git a/data/examples/rounded_rect_per_side.shader b/data/examples/rounded_rect_per_side.shader
+index 73247b8..f63f9c4 100644
+--- a/data/examples/rounded_rect_per_side.shader
++++ b/data/examples/rounded_rect_per_side.shader
+@@ -64,14 +64,14 @@ float4 mainImage(VertData v_in) : TARGET
+     if(output_color.a < alpha_cut_off){
+         return float4(1.0,0.0,0.0,0.0);
+     }
+-    if(image.Sample(textureSampler, v_in.uv + float2(corner_radius_right*uv_pixel_interval.x,0)).a < alpha_cut_off){
++    if(image.Sample(textureSampler, v_in.uv + float2(float(corner_radius_right)*uv_pixel_interval.x,0.0)).a < alpha_cut_off){
+         closedEdgeX = corner_radius_right;
+-    }else if(image.Sample(textureSampler, v_in.uv + float2(-corner_radius_left*uv_pixel_interval.x,0)).a < alpha_cut_off){
++    }else if(image.Sample(textureSampler, v_in.uv + float2(-float(corner_radius_left)*uv_pixel_interval.x,0.0)).a < alpha_cut_off){
+         closedEdgeX = -corner_radius_left;
+     }
+-    if(image.Sample(textureSampler, v_in.uv + float2(0,corner_radius_bottom*uv_pixel_interval.y)).a < alpha_cut_off){
++    if(image.Sample(textureSampler, v_in.uv + float2(0.0,float(corner_radius_bottom)*uv_pixel_interval.y)).a < alpha_cut_off){
+         closedEdgeY = corner_radius_bottom;
+-    }else if(image.Sample(textureSampler, v_in.uv + float2(0,-corner_radius_top*uv_pixel_interval.y)).a < alpha_cut_off){
++    }else if(image.Sample(textureSampler, v_in.uv + float2(0.0,-float(corner_radius_top)*uv_pixel_interval.y)).a < alpha_cut_off){
+         closedEdgeY = -corner_radius_top;
+     }
+     if(closedEdgeX == 0 && closedEdgeY == 0){
+@@ -79,13 +79,13 @@ float4 mainImage(VertData v_in) : TARGET
+     }
+     if(closedEdgeX != 0){
+         [loop] for(int x = 1;x<corner_radius_right;x++){
+-            if(image.Sample(textureSampler, v_in.uv + float2(x*uv_pixel_interval.x, 0)).a < alpha_cut_off){
++            if(image.Sample(textureSampler, v_in.uv + float2(float(x)*uv_pixel_interval.x, 0.0)).a < alpha_cut_off){
+                 closedEdgeX = x;
+                 break;
+             }
+         }
+         [loop] for(int x = 1;x<corner_radius_left;x++){
+-            if(image.Sample(textureSampler, v_in.uv + float2(-x*uv_pixel_interval.x, 0)).a < alpha_cut_off){
++            if(image.Sample(textureSampler, v_in.uv + float2(-float(x)*uv_pixel_interval.x, 0.0)).a < alpha_cut_off){
+                 closedEdgeX = -x;
+                 break;
+             }
+@@ -93,13 +93,13 @@ float4 mainImage(VertData v_in) : TARGET
+     }
+     if(closedEdgeY != 0){
+         [loop] for(int y = 1;y<corner_radius_bottom;y++){
+-            if(image.Sample(textureSampler, v_in.uv + float2(0, y*uv_pixel_interval.y)).a < alpha_cut_off){
++            if(image.Sample(textureSampler, v_in.uv + float2(0.0, float(y)*uv_pixel_interval.y)).a < alpha_cut_off){
+                 closedEdgeY = y;
+                 break;
+             }
+         }
+         [loop] for(int y = 1;y<corner_radius_top;y++){
+-            if(image.Sample(textureSampler, v_in.uv + float2(0, -y*uv_pixel_interval.y)).a < alpha_cut_off){
++            if(image.Sample(textureSampler, v_in.uv + float2(0.0, -float(y)*uv_pixel_interval.y)).a < alpha_cut_off){
+                 closedEdgeY = -y;
+                 break;
+             }
+@@ -107,13 +107,13 @@ float4 mainImage(VertData v_in) : TARGET
+     }
+     int closedEdgeXabs = closedEdgeX < 0 ? -closedEdgeX : closedEdgeX;
+     int closedEdgeYabs = closedEdgeY < 0 ? -closedEdgeY : closedEdgeY;
+-    float corner_radius_x = closedEdgeX < 0? corner_radius_left: corner_radius_right;
+-    float corner_radius_y = closedEdgeY < 0 ? corner_radius_top:corner_radius_bottom;
++    float corner_radius_x = closedEdgeX < 0 ? float(corner_radius_left) : float(corner_radius_right);
++    float corner_radius_y = closedEdgeY < 0 ? float(corner_radius_top) : float(corner_radius_bottom);
+     float corner_radius = corner_radius_x < corner_radius_y ? corner_radius_x : corner_radius_y;
+-    if(closedEdgeXabs > corner_radius){
++    if(float(closedEdgeXabs) > corner_radius){
+         closedEdgeXabs = 0;
+     }
+-    if(closedEdgeYabs > corner_radius){
++    if(float(closedEdgeYabs) > corner_radius){
+         closedEdgeYabs = 0;
+     }
+     if(closedEdgeXabs == 0 && closedEdgeYabs == 0){
+@@ -138,10 +138,10 @@ float4 mainImage(VertData v_in) : TARGET
+         }
+     }
+ 
+-    float closest = closedEdgeXabs<closedEdgeYabs?closedEdgeXabs:closedEdgeYabs;
+-    float d = distance(float2(closedEdgeXabs, closedEdgeYabs), float2(corner_radius,corner_radius));
++    float closest = float(closedEdgeXabs < closedEdgeYabs ? closedEdgeXabs : closedEdgeYabs);
++    float d = distance(float2(float(closedEdgeXabs), float(closedEdgeYabs)), float2(corner_radius,corner_radius));
+     if(d<corner_radius){
+-        if(corner_radius-d <= border_thickness){
++        if(corner_radius-d <= float(border_thickness)){
+             float4 fade_color = border_color;
+             fade_color.a = border_alpha_end + ((corner_radius-d)/ float(border_thickness))*(border_alpha_start-border_alpha_end);
+             return fade_color;
+diff --git a/data/examples/rounded_stroke.shader b/data/examples/rounded_stroke.shader
+index f8cdb09..457b428 100644
+--- a/data/examples/rounded_stroke.shader
++++ b/data/examples/rounded_stroke.shader
+@@ -29,27 +29,27 @@ uniform string notes<
+ 
+ float4 mainImage(VertData v_in) : TARGET
+ {
+-    float min_alpha = clamp(minimum_alpha_percent * .01, -1.0, 101.0);
++    float min_alpha = clamp(float(minimum_alpha_percent) * .01, -1.0, 101.0);
+     float4 output_color = image.Sample(textureSampler, v_in.uv);
+     if (output_color.a < min_alpha)
+     {
+         return float4(0.0, 0.0, 0.0, 0.0);
+     }
+     int closedEdgeX = 0;
+-    if (image.Sample(textureSampler, v_in.uv + float2(corner_radius * uv_pixel_interval.x, 0)).a < min_alpha)
++    if (image.Sample(textureSampler, v_in.uv + float2(float(corner_radius) * uv_pixel_interval.x, 0.0)).a < min_alpha)
+     {
+         closedEdgeX = corner_radius;
+     }
+-    else if (image.Sample(textureSampler, v_in.uv + float2(-corner_radius * uv_pixel_interval.x, 0)).a < min_alpha)
++    else if (image.Sample(textureSampler, v_in.uv + float2(-float(corner_radius) * uv_pixel_interval.x, 0.0)).a < min_alpha)
+     {
+         closedEdgeX = corner_radius;
+     }
+     int closedEdgeY = 0;
+-    if (image.Sample(textureSampler, v_in.uv + float2(0, corner_radius * uv_pixel_interval.y)).a < min_alpha)
++    if (image.Sample(textureSampler, v_in.uv + float2(0.0, float(corner_radius) * uv_pixel_interval.y)).a < min_alpha)
+     {
+         closedEdgeY = corner_radius;
+     }
+-    else if (image.Sample(textureSampler, v_in.uv + float2(0, -corner_radius * uv_pixel_interval.y)).a < min_alpha)
++    else if (image.Sample(textureSampler, v_in.uv + float2(0.0, -float(corner_radius) * uv_pixel_interval.y)).a < min_alpha)
+     {
+         closedEdgeY = corner_radius;
+     }
+@@ -62,12 +62,12 @@ float4 mainImage(VertData v_in) : TARGET
+         [loop]
+         for (int x = 1; x < corner_radius; x++)
+         {
+-            if (image.Sample(textureSampler, v_in.uv + float2(x * uv_pixel_interval.x, 0)).a < min_alpha)
++            if (image.Sample(textureSampler, v_in.uv + float2(float(x) * uv_pixel_interval.x, 0.0)).a < min_alpha)
+             {
+                 closedEdgeX = x;
+                 break;
+             }
+-            if (image.Sample(textureSampler, v_in.uv + float2(-x * uv_pixel_interval.x, 0)).a < min_alpha)
++            if (image.Sample(textureSampler, v_in.uv + float2(-float(x) * uv_pixel_interval.x, 0.0)).a < min_alpha)
+             {
+                 closedEdgeX = x;
+                 break;
+@@ -79,12 +79,12 @@ float4 mainImage(VertData v_in) : TARGET
+         [loop]
+         for (int y = 1; y < corner_radius; y++)
+         {
+-            if (image.Sample(textureSampler, v_in.uv + float2(0, y * uv_pixel_interval.y)).a < min_alpha)
++            if (image.Sample(textureSampler, v_in.uv + float2(0.0, float(y) * uv_pixel_interval.y)).a < min_alpha)
+             {
+                 closedEdgeY = y;
+                 break;
+             }
+-            if (image.Sample(textureSampler, v_in.uv + float2(0, -y * uv_pixel_interval.y)).a < min_alpha)
++            if (image.Sample(textureSampler, v_in.uv + float2(0.0, -float(y) * uv_pixel_interval.y)).a < min_alpha)
+             {
+                 closedEdgeY = y;
+                 break;
+@@ -114,10 +114,10 @@ float4 mainImage(VertData v_in) : TARGET
+         }
+     }
+ 
+-    float d = distance(float2(closedEdgeX, closedEdgeY), float2(corner_radius, corner_radius));
+-    if (d < corner_radius)
++    float d = distance(float2(float(closedEdgeX), float(closedEdgeY)), float2(float(corner_radius), float(corner_radius)));
++    if (d < float(corner_radius))
+     {
+-        if (corner_radius - d < border_thickness)
++        if (float(corner_radius) - d < float(border_thickness))
+         {
+             return border_color;
+         }
+diff --git a/data/examples/rounded_stroke_gradient.shader b/data/examples/rounded_stroke_gradient.shader
+index f5b52e2..bdf376a 100644
+--- a/data/examples/rounded_stroke_gradient.shader
++++ b/data/examples/rounded_stroke_gradient.shader
+@@ -56,13 +56,13 @@ uniform string notes<
+ //     return c.z * lerp(K.xxx, saturate(p - K.xxx), c.y);
+ // }
+ 
+-float mod(float x, float y)
++float sf_mod(float x, float y)
+ {
+-    return x - y * floor(x/y);
++    return float(x) - float(y) * floor(float(x/y));
+ }
+ 
+ float4 gradient(float c) {
+-    c = mod(c , 2.0);
++    c = sf_mod(c , 2.0);
+     if(c < 0.0f){
+         c = c * -1.0;
+     }
+@@ -77,7 +77,7 @@ float4 gradient(float c) {
+ 
+ float4 getBorderColor(float2 toCenter){
+     float angle = atan2(toCenter.y ,toCenter.x );
+-	float angleMod = (elapsed_time * mod(float(rotation_speed) , 18.0)) / 9;
++	float angleMod = (elapsed_time * sf_mod(float(rotation_speed) , 18.0)) / 9.0;
+ 	return gradient((angle / 3.14159265f) + angleMod);
+ }
+ 
+@@ -87,27 +87,27 @@ float4 mainImage(VertData v_in) : TARGET
+     float2 center_pixel_coordinates = float2((float(center_width) * 0.01), (float(center_height) * 0.01) );
+     float2 toCenter = center_pixel_coordinates - st;
+ 
+-    float min_alpha = clamp(minimum_alpha_percent * .01, -1.0, 101.0);
++    float min_alpha = clamp(float(minimum_alpha_percent) * .01, -1.0, 101.0);
+     float4 output_color = image.Sample(textureSampler, v_in.uv);
+     if (output_color.a < min_alpha)
+     {
+         return float4(0.0, 0.0, 0.0, 0.0);
+     }
+     int closedEdgeX = 0;
+-    if (image.Sample(textureSampler, v_in.uv + float2(corner_radius * uv_pixel_interval.x, 0)).a < min_alpha)
++    if (image.Sample(textureSampler, v_in.uv + float2(float(corner_radius) * uv_pixel_interval.x, 0.0)).a < min_alpha)
+     {
+         closedEdgeX = corner_radius;
+     }
+-    else if (image.Sample(textureSampler, v_in.uv + float2(-corner_radius * uv_pixel_interval.x, 0)).a < min_alpha)
++    else if (image.Sample(textureSampler, v_in.uv + float2(-float(corner_radius) * uv_pixel_interval.x, 0.0)).a < min_alpha)
+     {
+         closedEdgeX = corner_radius;
+     }
+     int closedEdgeY = 0;
+-    if (image.Sample(textureSampler, v_in.uv + float2(0, corner_radius * uv_pixel_interval.y)).a < min_alpha)
++    if (image.Sample(textureSampler, v_in.uv + float2(0.0, float(corner_radius) * uv_pixel_interval.y)).a < min_alpha)
+     {
+         closedEdgeY = corner_radius;
+     }
+-    else if (image.Sample(textureSampler, v_in.uv + float2(0, -corner_radius * uv_pixel_interval.y)).a < min_alpha)
++    else if (image.Sample(textureSampler, v_in.uv + float2(0.0, -float(corner_radius) * uv_pixel_interval.y)).a < min_alpha)
+     {
+         closedEdgeY = corner_radius;
+     }
+@@ -120,12 +120,12 @@ float4 mainImage(VertData v_in) : TARGET
+         [loop]
+         for (int x = 1; x < corner_radius; x++)
+         {
+-            if (image.Sample(textureSampler, v_in.uv + float2(x * uv_pixel_interval.x, 0)).a < min_alpha)
++            if (image.Sample(textureSampler, v_in.uv + float2(float(x) * uv_pixel_interval.x, 0.0)).a < min_alpha)
+             {
+                 closedEdgeX = x;
+                 break;
+             }
+-            if (image.Sample(textureSampler, v_in.uv + float2(-x * uv_pixel_interval.x, 0)).a < min_alpha)
++            if (image.Sample(textureSampler, v_in.uv + float2(-float(x) * uv_pixel_interval.x, 0.0)).a < min_alpha)
+             {
+                 closedEdgeX = x;
+                 break;
+@@ -137,12 +137,12 @@ float4 mainImage(VertData v_in) : TARGET
+         [loop]
+         for (int y = 1; y < corner_radius; y++)
+         {
+-            if (image.Sample(textureSampler, v_in.uv + float2(0, y * uv_pixel_interval.y)).a < min_alpha)
++            if (image.Sample(textureSampler, v_in.uv + float2(0.0, float(y) * uv_pixel_interval.y)).a < min_alpha)
+             {
+                 closedEdgeY = y;
+                 break;
+             }
+-            if (image.Sample(textureSampler, v_in.uv + float2(0, -y * uv_pixel_interval.y)).a < min_alpha)
++            if (image.Sample(textureSampler, v_in.uv + float2(0.0, -float(y) * uv_pixel_interval.y)).a < min_alpha)
+             {
+                 closedEdgeY = y;
+                 break;
+@@ -172,10 +172,10 @@ float4 mainImage(VertData v_in) : TARGET
+         }
+     }
+ 
+-    float d = distance(float2(closedEdgeX, closedEdgeY), float2(corner_radius, corner_radius));
+-    if (d < corner_radius)
++    float d = distance(float2(float(closedEdgeX), float(closedEdgeY)), float2(float(corner_radius), float(corner_radius)));
++    if (d < float(corner_radius))
+     {
+-        if (corner_radius - d < border_thickness)
++        if (float(corner_radius) - d < float(border_thickness))
+         {
+             return getBorderColor(toCenter);
+         }
+diff --git a/data/examples/scan_line.shader b/data/examples/scan_line.shader
+index 6919297..09da38a 100644
+--- a/data/examples/scan_line.shader
++++ b/data/examples/scan_line.shader
+@@ -52,7 +52,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 	// float pix2 = 6.2831853071795864769252;//86766559005768394338798750211641949
+ 	 float nfloor = clamp(floor, 0.0, 100.0) * 0.01;
+ 	 float nperiod = max(period, 1.0);
+-	 float gap = 1 - nfloor;
++	 float gap = 1.0 - nfloor;
+ 	 float pi   = 3.1415926535897932384626;
+ 	 float2 direction = float2( cos(angle * pi / 180.0) , sin(angle * pi / 180.0) );
+ 	 float nspeed = 0.0;
+@@ -75,7 +75,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 				rh_sin += gap * 0.5;
+ 			}
+ 		}
+-		float4 s_mult = float4(rh_sin,rh_sin,rh_sin,1);
++		float4 s_mult = float4(rh_sin,rh_sin,rh_sin,1.0);
+ 		return s_mult * color;
+ 	}
+ 	else{
+@@ -89,7 +89,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 				rh_sin += gap * 0.5;
+ 			}
+ 		}
+-		float4 s_mult = float4(rh_sin,rh_sin,rh_sin,1);
++		float4 s_mult = float4(rh_sin,rh_sin,rh_sin,1.0);
+ 		return s_mult * color;
+ 	}
+ }
+diff --git a/data/examples/selective_color.shader b/data/examples/selective_color.shader
+index 50aba22..7158618 100644
+--- a/data/examples/selective_color.shader
++++ b/data/examples/selective_color.shader
+@@ -89,11 +89,11 @@ float4 mainImage(VertData v_in) : TARGET
+ 	 if (background_type == 5)
+ 	 	gray 			= color;
+ 
+-	float redness		= max ( min ( color.r - color.g , color.r - color.b ) / color.r , 0);
+-	float greenness		= max ( min ( color.g - color.r , color.g - color.b ) / color.g , 0);
+-	float blueness		= max ( min ( color.b - color.r , color.b - color.g ) / color.b , 0);
++	float redness		= max ( min ( color.r - color.g , color.r - color.b ) / color.r , 0.0);
++	float greenness		= max ( min ( color.g - color.r , color.g - color.b ) / color.g , 0.0);
++	float blueness		= max ( min ( color.b - color.r , color.b - color.g ) / color.b , 0.0);
+ 	
+-	float rgLuminance	= (color.r*1.4 + color.g*0.6)/2;
++	float rgLuminance	= (color.r*1.4 + color.g*0.6)/2.0;
+ 	float rgDiff		= abs(color.r-color.g)*1.4;
+ 
+  	float yellowness	= 0.1 + rgLuminance * 1.2 - color.b - rgDiff;
+@@ -104,11 +104,11 @@ float4 mainImage(VertData v_in) : TARGET
+ 	accept.b			= float(show_Blue) * (blueness - cutoff_Blue);
+ 	accept[3]			= float(show_Yellow) * (yellowness - cutoff_Yellow);
+ 
+-	float acceptance	= max (accept.r, max(accept.g, max(accept.b, max(accept[3],0))));
+-	float modAcceptance	= min (acceptance * acceptance_Amplifier, 1);
++	float acceptance	= max (accept.r, max(accept.g, max(accept.b, max(accept[3],0.0))));
++	float modAcceptance	= min (acceptance * acceptance_Amplifier, 1.0);
+ 
+ 	float4 result = color;
+-	if (result.a > 0) {
++	if (result.a > 0.0) {
+ 		result			= modAcceptance * color + (1.0 - modAcceptance) * gray;
+ 		//result.a 		*= gray.a;
+ 	}
+diff --git a/data/examples/shake.effect b/data/examples/shake.effect
+index da4c80e..d20f2f7 100644
+--- a/data/examples/shake.effect
++++ b/data/examples/shake.effect
+@@ -78,18 +78,18 @@ VertData mainTransform(VertData v_in)
+ 	float noise;
+ 	if (randomize_movement)
+ 	{
+-		t = (rand_f * 2) - 1.0f;
+-        s = (1 - rand_f * 2) - 1.0f;;
++		t = (rand_f * 2.0) - 1.0f;
++        s = (1.0 - rand_f * 2.0) - 1.0f;;
+ 		noise = clamp( rand_f * random_scale,-0.99, 0.99);
+ 	}
+ 	else
+ 	{
+-		t = (1 + sin(elapsed_time * speed)) / 2;
+-		s = (1 + cos(elapsed_time * speed)) / 2;
+-		noise = clamp(noise3D(t,s,100) * random_scale,-0.99, 0.99);
++		t = (1.0 + sin(elapsed_time * speed)) / 2.0;
++		s = (1.0 + cos(elapsed_time * speed)) / 2.0;
++		noise = clamp(noise3D(t,s,100.0) * random_scale,-0.99, 0.99);
+ 	}
+ 
+-	float3 direction_from_center = float3((v_in.uv.x - 0.5 + noise) * uv_pixel_interval.y / uv_pixel_interval.x, v_in.uv.y - 0.5 + noise, 1);
++	float3 direction_from_center = float3((v_in.uv.x - 0.5 + noise) * uv_pixel_interval.y / uv_pixel_interval.x, v_in.uv.y - 0.5 + noise, 1.0);
+ 	float3 min_pos;
+ 	float3 max_pos;
+     if (worble)
+@@ -103,17 +103,17 @@ VertData mainTransform(VertData v_in)
+ 		max_pos = min_pos;
+     }
+ 
+-	float3 current_pos = min_pos * (1 - t) + max_pos * t;
++	float3 current_pos = min_pos * (1.0 - t) + max_pos * t;
+ 	//current_pos.x = v_in.pos.x + (t * min_pos.x);
+-	current_pos.y = (min_pos.y * (1 - s) + max_pos.y * s);
++	current_pos.y = (min_pos.y * (1.0 - s) + max_pos.y * s);
+ 	//current_pos.y = v_in.pos.y + (s * min_pos.y);
+ 	//current_pos.z = min_pos.z * (1 - s) + max_pos.z * s;
+ 
+ 	float2 offset = uv_offset;
+-	offset.x = uv_offset.x * (1 - t + noise);
+-	offset.y = uv_offset.y * (1 - s + noise);
++	offset.x = uv_offset.x * (1.0 - t + noise);
++	offset.y = uv_offset.y * (1.0 - s + noise);
+ 
+-	vert_out.pos = mul(float4(current_pos, 1), ViewProj);
++	vert_out.pos = mul(float4(current_pos, 1.0), ViewProj);
+ 	
+ 	//float2 scale = uv_scale;
+ 	//scale += dot(pos - current_pos, 1);
+diff --git a/data/examples/shine.shader b/data/examples/shine.shader
+index e433b6c..8ec1b53 100644
+--- a/data/examples/shine.shader
++++ b/data/examples/shine.shader
+@@ -84,9 +84,9 @@ float4 mainImage(VertData v_in) : TARGET
+ {
+ 	// convert input for vector math
+ 	float4 rgba = convert_pmalpha(image.Sample(textureSampler, v_in.uv));
+-	float speed = speed_percent * 0.01;	
+-	float softness = max(abs(gradient_percent * 0.01), 0.01) * sign(gradient_percent);
+-	float delay = clamp(delay_percent * 0.01, 0.0, 1.0);
++	float speed = float(speed_percent) * 0.01;	
++	float softness = max(abs(float(gradient_percent) * 0.01), 0.01) * sign(float(gradient_percent));
++	float delay = clamp(float(delay_percent) * 0.01, 0.0, 1.0);
+ 	
+ 
+ 	// circular easing variable
+@@ -98,30 +98,30 @@ float4 mainImage(VertData v_in) : TARGET
+ 
+ 	// split into segments with frac or mod.
+ 	// delay is the gap between starting and ending of the sine wave, use speed to compensate
+-	t = (frac(t) - delay) * (1 / (1 - delay));
+-	t = 1 + max(t,0.0);
++	t = (frac(t) - delay) * (1.0 / (1.0 - delay));
++	t = 1.0 + max(t,0.0);
+ 
+ 	float s = 0.0; //start value
+ 	float c = 2.0; //change value
+ 	float d = 2.0; //duration
+ 
+-	if (glitch) t = clamp(t + ((rand_f *2) - 1), 0.0,2.0);
++	if (glitch) t = clamp(t + ((rand_f *2.0) - 1.0), 0.0,2.0);
+ 
+ 	//if Unidirectional disable on return
+ 	if (One_Direction && (direction < 0.0))
+ 	{ 
+-		s = 0;
++		s = 0.0;
+ 	}
+ 	else
+ 	{
+-		s = Styler(t, 0, c, d, ease);
++		s = Styler(t, 0.0, c, d, ease);
+ 	}
+ 
+ 	// combine luma texture and user defined shine color
+ 	float luma = l_tex.Sample(textureSampler, v_in.uv).x;
+ 
+ 	// - adjust for min and max
+-	if ((luma >= (start_adjust)) && (luma <= (1 - stop_adjust)))
++	if ((luma >= (start_adjust)) && (luma <= (1.0 - stop_adjust)))
+ 	{
+ 
+ 		if (reverse)
+@@ -132,7 +132,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 		// user color with luma
+ 		float4 output_color = float4(shine_color.rgb, luma);
+ 
+-		float time = lerp(0.0f, 1.0f + abs(2*softness), s - 1.0);
++		float time = lerp(0.0f, 1.0f + abs(2.0*softness), s - 1.0);
+ 
+ 		// use luma texture to add alpha and shine
+ 
+@@ -151,7 +151,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 			// if hide, make the transition better
+ 			if (hide)
+ 			{
+-				return float4(rgba.rgb, lerp(0.0, rgba.a, (time + softness) / (1 + abs(2*softness))));
++				return float4(rgba.rgb, lerp(0.0, rgba.a, (time + softness) / (1.0 + abs(2.0*softness))));
+ 			}
+ 			else
+ 			{
+diff --git a/data/examples/simple_gradient.shader b/data/examples/simple_gradient.shader
+index 466d9f2..a7a8e0b 100644
+--- a/data/examples/simple_gradient.shader
++++ b/data/examples/simple_gradient.shader
+@@ -108,7 +108,7 @@ float4 mainImage(VertData v_in) : TARGET
+     {
+         float4 original_color = background_color;
+         background_color = (distance(background_color.rgb, Color_To_Replace.rgb) <= 0.075) ? rgba : background_color;
+-        rgba = lerp(original_color, background_color, clamp(alpha, 0, 1.0));
++        rgba = lerp(original_color, background_color, clamp(alpha, 0.0, 1.0));
+     }
+     return rgba;
+ }
+diff --git a/data/examples/simplex_noise.shader b/data/examples/simplex_noise.shader
+index 90058d9..ad4ebb0 100644
+--- a/data/examples/simplex_noise.shader
++++ b/data/examples/simplex_noise.shader
+@@ -42,7 +42,7 @@ uniform string Notes<
+     string widget_type = "info";
+ > = "Alpha Percentage applies to the shader, Use_Alpha_Layer applies effect with the image alpha layer, Resolution is the amount of detail of noise created.Fractal is a different algorithm. Snap Percent affects how many updates per second. Default values: 7.5%, 2.5%, 16.0, 100%";
+ 
+-float dot(float3 a, float3 b){
++float sf_dot(float3 a, float3 b){
+     return a.r*b.r+a.g*b.g+a.b*b.b;
+ }
+ 
+@@ -56,7 +56,7 @@ float snap(float x, float snap)
+ 
+ float3 random3(float3 co)
+ {
+-	float j = 4096.0 * sin(dot(co, float3(17.0, 59.4, 15.0)));
++	float j = 4096.0 * sin(sf_dot(co, float3(17.0, 59.4, 15.0)));
+ 	float3 result;
+ 	result.z = fract(512.0 * j);
+ 	j *= .125;
+@@ -77,8 +77,8 @@ float simplex3d(float3 p) {
+ 	float G3 = 0.1666667;
+ 
+ 	/* calculate s and x */
+-	float3 s = floor(p + dot(p, float3(F3,F3,F3)));
+-	float3 x = p - s + dot(s, float3(G3,G3,G3));
++	float3 s = floor(p + sf_dot(p, float3(F3,F3,F3)));
++	float3 x = p - s + sf_dot(s, float3(G3,G3,G3));
+ 
+ 	/* calculate i1 and i2 */
+ 	float3 e = step(float3(0.0,0.0,0.0), x - x.yzx);
+@@ -94,19 +94,19 @@ float simplex3d(float3 p) {
+ 	float4 w, d;
+ 
+ 	/* calculate surflet weights */
+-	w.x = dot(x, x);
+-	w.y = dot(x1, x1);
+-	w.z = dot(x2, x2);
+-	w.w = dot(x3, x3);
++	w.x = sf_dot(x, x);
++	w.y = sf_dot(x1, x1);
++	w.z = sf_dot(x2, x2);
++	w.w = sf_dot(x3, x3);
+ 
+ 	/* w fades from 0.6 at the center of the surflet to 0.0 at the margin */
+ 	w = max(0.61 - w, 0.0);
+ 
+ 	/* calculate surflet components */
+-	d.x = dot(random3(s), x);
+-	d.y = dot(random3(s + i1), x1);
+-	d.z = dot(random3(s + i2), x2);
+-	d.w = dot(random3(s + 1.0), x3);
++	d.x = sf_dot(random3(s), x);
++	d.y = sf_dot(random3(s + i1), x1);
++	d.z = sf_dot(random3(s + i2), x2);
++	d.w = sf_dot(random3(s + 1.0), x3);
+ 
+ 	/* multiply d by w^4 */
+ 	w *= w;
+@@ -163,7 +163,7 @@ float4 mainImage(VertData v_in) : TARGET
+ {
+ 	float time = snap(elapsed_time, Snap_Percent * .01);
+ 	float4 rgba = image.Sample(textureSampler, v_in.uv);
+-	float2 p = v_in.uv.xy +  float2( 0, -0.5);
++	float2 p = v_in.uv.xy +  float2( 0.0, -0.5);
+ 	float3 p3 = float3(p, time * (Speed_Percent * 0.01));
+ 	
+ 	float pixel_alpha = 1.0;
+@@ -184,7 +184,7 @@ float4 mainImage(VertData v_in) : TARGET
+ 
+ 	//soften color
+ 	value = 0.5 + (0.5 * value);
+-	float intensity = dot(float3(value, value, value), float3(0.299, 0.587, 0.114));
++	float intensity = sf_dot(float3(value, value, value), float3(0.299, 0.587, 0.114));
+ 
+ 	//use intensity to apply foreground and background colors
+ 	float4 r = lerp(float4(float3(value, value, value), pixel_alpha), Fore_Color, saturate(intensity));
+diff --git a/data/examples/specular-shine.shader b/data/examples/specular-shine.shader
+index 2fefd0f..7a0e5c5 100644
+--- a/data/examples/specular-shine.shader
++++ b/data/examples/specular-shine.shader
+@@ -65,7 +65,7 @@ uniform float3 Light_Color = {1,1,1};
+ float Square(float a) { return a * a; }
+ 
+ float CookTorrance(float3 lightDir, float3 normal, float roughness) {
+-	float3 h = normalize(lightDir + float3(0,0,1));
++	float3 h = normalize(lightDir + float3(0.0,0.0,1.0));
+ 	float nh2 = Square(saturate(dot(normal, h)));
+ 	float lh2 = Square(saturate(dot(lightDir, h)));
+ 	float r2 = Square(roughness);
+@@ -81,19 +81,19 @@ float4 mainImage(VertData v_in) : TARGET
+ 
+ 	float4 c0 = image.Sample(textureSampler, v_in.uv);
+ 
+-	float3 lightDir = normalize(float3(-LightPositionX*5, -LightPositionY*5, 1));
++	float3 lightDir = normalize(float3(-LightPositionX*5.0, -LightPositionY*5.0, 1.0));
+ 
+ 	float2 normalUV = v_in.uv - 0.5;
+ 	normalUV.x /= stretchNormalX;
+ 	normalUV.y /= stretchNormalY;
+ 	normalUV += 0.5;
+ 
+-	float3 normal = normalize(float3(normalUV.x * 2 - 1,normalUV.y * 2 - 1,-1));
+-	normal.z *= -1;
++	float3 normal = normalize(float3(normalUV.x * 2.0 - 1.0,normalUV.y * 2.0 - 1.0,-1.0));
++	normal.z *= -1.0;
+ 
+-	normal = lerp(normal, float3(0,0,-1), flattenNormal);
++	normal = lerp(normal, float3(0.0,0.0,-1.0), flattenNormal);
+ 
+-	float3 light = CookTorrance(lightDir, normal, roughness)*float3(1,1,1)*lightStrength*Light_Color;
++	float3 light = CookTorrance(lightDir, normal, roughness)*float3(1.0,1.0,1.0)*lightStrength*Light_Color;
+ 
+-	return float4(c0 + light,c0.a);
++	return float4(c0.rgb + light, c0.a);
+ }
+diff --git a/data/examples/spotlight.shader b/data/examples/spotlight.shader
+index e3c31b7..cd9978d 100644
+--- a/data/examples/spotlight.shader
++++ b/data/examples/spotlight.shader
+@@ -39,15 +39,15 @@ float4 mainImage(VertData v_in) : TARGET
+ 	float focus = Focus_Percent;
+ 	if (Glitch)
+ 	{
+-		speed *= ((rand_f * 2) - 1) * 0.01;
++		speed *= ((rand_f * 2.0) - 1.0) * 0.01;
+ 		focus *= ((rand_f * 1.1) - 0.1);
+ 	}
+ 
+ 	float PI = 3.1415926535897932384626433832795;//acos(-1);
+ 	float4 c0 = image.Sample( textureSampler, v_in.uv);
+-	float3 lightsrc = float3(sin(elapsed_time * speed * PI * 0.667) *.5 + .5 + Horizontal_Offset, cos(elapsed_time * speed * PI) *.5 + .5 + Vertical_Offset, 1);
+-	float3 light = normalize(lightsrc - float3( v_in.uv.x + (Horizontal_Offset * speed),  v_in.uv.y + (Vertical_Offset * speed), 0));
+-	c0 *= pow(dot(light, float3(0, 0, 1)), focus) * Spotlight_Color;
++	float3 lightsrc = float3(sin(elapsed_time * speed * PI * 0.667) *.5 + .5 + Horizontal_Offset, cos(elapsed_time * speed * PI) *.5 + .5 + Vertical_Offset, 1.0);
++	float3 light = normalize(lightsrc - float3( v_in.uv.x + (Horizontal_Offset * speed),  v_in.uv.y + (Vertical_Offset * speed), 0.0));
++	c0 *= pow(dot(light, float3(0.0, 0.0, 1.0)), focus) * Spotlight_Color;
+ 
+ 	return c0;
+ }
+\ No newline at end of file
+diff --git a/data/examples/twist.shader b/data/examples/twist.shader
+index a77ee82..f3efd50 100644
+--- a/data/examples/twist.shader
++++ b/data/examples/twist.shader
+@@ -37,12 +37,12 @@ mat2 rotate(float angle){
+ 
+ float4 mainImage(VertData v_in) : TARGET
+ {
+-    float2 center_pos = float2(center_x_percent * .01, center_y_percent * .01);
++    float2 center_pos = float2(float(center_x_percent) * .01, float(center_y_percent) * .01);
+     float d = distance(center_pos,v_in.uv);
+     if(d > power){
+         return image.Sample(textureSampler, v_in.uv);
+     }
+-    float r = (cos(d*3.14159265359/power) +1)/2 * rotation;
++    float r = (cos(d*3.14159265359/power) +1.0)/2.0 * rotation;
+     float2 pos = v_in.uv - center_pos;
+     pos = mul(pos, rotate(r));
+     pos += center_pos;
+diff --git a/data/examples/two-pass-drop-shadow.effect b/data/examples/two-pass-drop-shadow.effect
+index 49d5307..934b598 100644
+--- a/data/examples/two-pass-drop-shadow.effect
++++ b/data/examples/two-pass-drop-shadow.effect
+@@ -60,22 +60,22 @@ float4 mainImage(VertData v_in) : TARGET
+     int shadow_blur_samples = int(shadow_blur_size + 1);//pow(shadow_blur_size * 2 + 1, 2);
+     
+     float4 color = image.Sample(textureSampler, v_in.uv);
+-    float2 shadow_uv = float2(v_in.uv.x - uv_pixel_interval.x * int(shadow_offset_x), 
+-                              v_in.uv.y - uv_pixel_interval.y * int(shadow_offset_y));
++    float2 shadow_uv = float2(v_in.uv.x - uv_pixel_interval.x * float(int(shadow_offset_x)), 
++                              v_in.uv.y - uv_pixel_interval.y * float(int(shadow_offset_y)));
+     
+-    float sampled_shadow_alpha = 0;
++    float sampled_shadow_alpha = 0.0;
+     
+     for (int blur_x = -shadow_blur_size; blur_x <= shadow_blur_size; blur_x++)
+     {
+-		float2 blur_uv = shadow_uv + float2(uv_pixel_interval.x * blur_x, 0);
++		float2 blur_uv = shadow_uv + float2(uv_pixel_interval.x * float(blur_x), 0.0);
+ 		sampled_shadow_alpha += image.Sample(textureSampler, blur_uv).a;
+     }
+ 	
+-	sampled_shadow_alpha /= shadow_blur_samples;
++	sampled_shadow_alpha /= float(shadow_blur_samples);
+     
+     float4 final_shadow_color = float4(shadow_color.rgb, shadow_color.a * sampled_shadow_alpha);
+     
+-    return final_shadow_color * (1-color.a) + color * (is_alpha_premultiplied?1.0:color.a);
++    return final_shadow_color * (1.0-color.a) + color * (is_alpha_premultiplied?1.0:color.a);
+ }
+ 
+ float4 mainImage_2_end(VertData v_in) : TARGET
+@@ -83,22 +83,22 @@ float4 mainImage_2_end(VertData v_in) : TARGET
+     int shadow_blur_samples = shadow_blur_size + 1;//pow(shadow_blur_size * 2 + 1, 2);
+     
+     float4 color = image.Sample(textureSampler, v_in.uv);
+-    float2 shadow_uv = float2(v_in.uv.x - uv_pixel_interval.x * shadow_offset_x, 
+-                              v_in.uv.y - uv_pixel_interval.y * shadow_offset_y);
++    float2 shadow_uv = float2(v_in.uv.x - uv_pixel_interval.x * float(shadow_offset_x), 
++                              v_in.uv.y - uv_pixel_interval.y * float(shadow_offset_y));
+     
+-    float sampled_shadow_alpha = 0;
++    float sampled_shadow_alpha = 0.0;
+     
+     for (int blur_y = -shadow_blur_size; blur_y <= shadow_blur_size; blur_y++)
+     {
+-		float2 blur_uv = shadow_uv + float2(0, uv_pixel_interval.y * blur_y);
++		float2 blur_uv = shadow_uv + float2(0.0, uv_pixel_interval.y * float(blur_y));
+ 		sampled_shadow_alpha += image.Sample(textureSampler, blur_uv).a;
+     }
+ 	
+-	sampled_shadow_alpha /= shadow_blur_samples;
++	sampled_shadow_alpha /= float(shadow_blur_samples);
+     
+     float4 final_shadow_color = float4(shadow_color.rgb, shadow_color.a * sampled_shadow_alpha);
+     
+-    return final_shadow_color * (1-color.a) + color * (is_alpha_premultiplied?1.0:color.a);
++    return final_shadow_color * (1.0-color.a) + color * (is_alpha_premultiplied?1.0:color.a);
+ }
+ 
+ technique Draw
+diff --git a/data/examples/vignetting.shader b/data/examples/vignetting.shader
+index 811aaae..b5d3481 100644
+--- a/data/examples/vignetting.shader
++++ b/data/examples/vignetting.shader
+@@ -31,19 +31,19 @@ float4 mainImage(VertData v_in) : TARGET
+ 	float4 c0 = image.Sample(textureSampler, v_in.uv);
+ 	float verticalDim = 0.5 + sin (v_in.uv.y * PI) * 0.9 ;
+ 	
+-	float xTrans = (v_in.uv.x * 2) - 1;
+-	float yTrans = 1 - (v_in.uv.y * 2);
++	float xTrans = (v_in.uv.x * 2.0) - 1.0;
++	float yTrans = 1.0 - (v_in.uv.y * 2.0);
+ 	
+-	float radius = sqrt(pow(xTrans, 2) + pow(yTrans, 2));
++	float radius = sqrt(pow(xTrans, 2.0) + pow(yTrans, 2.0));
+ 
+-	float subtraction = max(0, radius - innerRadius) / max((outerRadius - innerRadius), 0.01);
+-	float factor = 1 - subtraction;
++	float subtraction = max(0.0, radius - innerRadius) / max((outerRadius - innerRadius), 0.01);
++	float factor = 1.0 - subtraction;
+ 
+ 	float4 vignetColor = c0 * factor;
+ 	vignetColor *= verticalDim;
+ 
+ 	vignetColor *= opacity;
+-	c0 *= 1-opacity;
++	c0 *= 1.0-opacity;
+ 
+ 	float4 output_color = c0 + vignetColor;	
+ 	
+diff --git a/data/examples/walking-dead-pixel-fixer.shader b/data/examples/walking-dead-pixel-fixer.shader
+index 7a004c0..2584d53 100644
+--- a/data/examples/walking-dead-pixel-fixer.shader
++++ b/data/examples/walking-dead-pixel-fixer.shader
+@@ -105,7 +105,7 @@ void sample_average(float2 uv, float2 center_uv, out float3 avgColor, out float
+         {
+             if (x == 0 && y == 0) continue;
+ 
+-            float2 offset = float2(x, y) / uv_size;
++            float2 offset = float2(float(x), float(y)) / uv_size;
+             float2 sample_uv = clamp(uv + offset, float2(0.0, 0.0), float2(1.0, 1.0));
+ 
+             // skip central pixel
+@@ -125,7 +125,7 @@ void sample_average(float2 uv, float2 center_uv, out float3 avgColor, out float
+         }
+     }
+ 
+-    if (weightSum > 0)
++    if (weightSum > 0.0)
+     {
+         avgColor = sumColor / weightSum;
+     }
+@@ -146,8 +146,8 @@ float4 mainImage(VertData v_in) : TARGET
+ 
+     if (!Bypass)
+     {
+-        int pixX = (int)round(pos.x);
+-        int pixY = (int)round(pos.y);
++        int pixX = int(round(pos.x));
++        int pixY = int(round(pos.y));
+ 
+         int borderwidth = 2;
+ 
+@@ -179,8 +179,8 @@ float4 mainImage(VertData v_in) : TARGET
+                     int bottom = pixY + borderwidth;
+ 
+                     bool onOutline =
+-                        abs(pos.x - left) < borderwidth || abs(pos.x - right) < borderwidth ||
+-                        abs(pos.y - top) < borderwidth || abs(pos.y - bottom) < borderwidth;
++                        abs(pos.x - float(left)) < float(borderwidth) || abs(pos.x - float(right)) < float(borderwidth) ||
++                        abs(pos.y - float(top)) < float(borderwidth) || abs(pos.y - float(bottom)) < float(borderwidth);
+ 
+                     if (onOutline)
+                         return float4(0.0, 1.0, 0.0, 1.0);
+diff --git a/data/examples/zoom.shader b/data/examples/zoom.shader
+index f818635..d674697 100644
+--- a/data/examples/zoom.shader
++++ b/data/examples/zoom.shader
+@@ -22,7 +22,7 @@ uniform float power<
+ 
+ float4 mainImage(VertData v_in) : TARGET
+ {
+-    float2 center_pos = float2(center_x_percent * .01, center_y_percent * .01);
++    float2 center_pos = float2(float(center_x_percent) * .01, float(center_y_percent) * .01);
+     float2 uv = v_in.uv;
+     uv.x = (v_in.uv.x - center_pos.x) * power +  center_pos.x;
+     uv.y = (v_in.uv.y - center_pos.y) * power +  center_pos.y;
+diff --git a/data/examples/zoom_blur.shader b/data/examples/zoom_blur.shader
+index 344a75b..4cc038f 100644
+--- a/data/examples/zoom_blur.shader
++++ b/data/examples/zoom_blur.shader
+@@ -31,21 +31,21 @@ uniform string notes<
+ > = "Speed Percent above zero will animate the zoom. Keep samples low to save power";
+ 
+ float EaseInOutCircTimer(float t,float b,float c,float d){
+-	t /= d/2;
+-	if (t < 1) return -c/2 * (sqrt(1 - t*t) - 1) + b;
+-	t -= 2;
+-	return c/2 * (sqrt(1 - t*t) + 1) + b;	
++	t /= d/2.0;
++	if (t < 1.0) return -c/2.0 * (sqrt(1.0 - t*t) - 1.0) + b;
++	t -= 2.0;
++	return c/2.0 * (sqrt(1.0 - t*t) + 1.0) + b;	
+ }
+ 
+ float Styler(float t,float b,float c,float d,bool ease)
+ {
+-	if (ease) return EaseInOutCircTimer(t,0,c,d);
++	if (ease) return EaseInOutCircTimer(t,0.0,c,d);
+ 	return t;
+ }
+ 
+ float4 mainImage(VertData v_in) : TARGET
+ {
+-	float speed = speed_percent * 0.01;
++	float speed = float(speed_percent) * 0.01;
+ 
+ 	// circular easing variable
+ 	float t = 1.0 + sin(elapsed_time * speed);
+@@ -53,40 +53,40 @@ float4 mainImage(VertData v_in) : TARGET
+ 	float c = 2.0; //change value
+ 	float d = 2.0; //duration
+ 
+-	if (glitch) t = clamp(t + ((rand_f *2) - 1), 0.0,2.0);
++	if (glitch) t = clamp(t + ((rand_f *2.0) - 1.0), 0.0,2.0);
+ 
+-	b = Styler(t, 0, c, d, ease);
+-	float sample_speed = max(samples * b, 1.0);
++	b = Styler(t, 0.0, c, d, ease);
++	float sample_speed = max(float(samples) * b, 1.0);
+ 
+ 	float PI = 3.1415926535897932384626433832795;//acos(-1);
+ 	float4 c0 = image.Sample(textureSampler, v_in.uv);
+ 
+-	float xTrans = (v_in.uv.x*2)-1;
+-	float yTrans = 1-(v_in.uv.y*2);
++	float xTrans = (v_in.uv.x*2.0)-1.0;
++	float yTrans = 1.0-(v_in.uv.y*2.0);
+ 	
+ 	float angle = atan(yTrans/xTrans) + PI;
+-	if (sign(xTrans) == 1) {
++	if (sign(xTrans) == 1.0) {
+ 		angle+= PI;
+ 	}
+-	float radius = sqrt(pow(xTrans,2) + pow(yTrans,2));
++	float radius = sqrt(pow(xTrans,2.0) + pow(yTrans,2.0));
+ 
+ 	float2 currentCoord;
+-	float4 accumulatedColor = float4(0,0,0,0);
++	float4 accumulatedColor = float4(0.0,0.0,0.0,0.0);
+ 
+ 	float4 currentColor = image.Sample(textureSampler, currentCoord);
+ 	accumulatedColor = currentColor;
+ 
+ 	accumulatedColor = c0/sample_speed;
+-	for(int i = 1; i< sample_speed; i++) {
++	for(int i = 1; float(i)< sample_speed; i++) {
+ 		float currentRadius ;
+ 		// Distance to center dependent
+-		currentRadius = max(0,radius - (radius/1000 * i * magnitude * b));
++		currentRadius = max(0.0,radius - (radius/1000.0 * float(i) * magnitude * b));
+ 
+ 		// Continuous;
+ 		// currentRadius = max(0,radius - (0.0004 * i));
+ 
+ 		currentCoord.x = (currentRadius * cos(angle)+1.0)/2.0;
+-		currentCoord.y = -1* ((currentRadius * sin(angle)-1.0)/2.0);
++		currentCoord.y = -1.0* ((currentRadius * sin(angle)-1.0)/2.0);
+ 
+ 		float4 currentColor = image.Sample(textureSampler, currentCoord);
+ 		accumulatedColor += currentColor/sample_speed;

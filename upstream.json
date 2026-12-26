@@ -1,0 +1,12 @@
+{
+  "module": "obs-shaderfilter",
+  "version": "2.6.1",
+  "tier": "pure-c",
+  "upstream_repo": "https://github.com/exeldro/obs-shaderfilter.git",
+  "upstream_commit": "a6c078c",
+  "patches": [
+    "android-support.patch",
+    "gles-shaders.patch"
+  ],
+  "build_notes": "Clone upstream at commit a6c078c, apply android-support.patch and gles-shaders.patch, and build with Android NDK r30 + OBSAndroidPlugin SDK (Pure-C, no Qt required)."
+}
